@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regency at Northampton - Architectural Request Application</title>
+  <style>
+    :root {
+      --plum: #4A2E3B;
+      --burgundy: #8E444D;
+      --gold: #C5A059;
+      --bg-page: #F6F5F3;
+      --text-dark: #1F2421;
+      --text-muted: #525855;
+      --border-line: #4A2E3B;
+      --input-bg: #FCFBF9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text-dark);
+      background-color: var(--bg-page);
+    }
+
+    .action-bar {
+      max-width: 850px;
+      margin: 0 auto 18px;
+      padding: 14px 18px;
+      background: #FFFFFF;
+      border: 1px solid #DCD8D0;
+      border-left: 5px solid var(--plum);
+      border-radius: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .action-bar-info {
+      flex: 1 1 320px;
+      font-size: 13.5px;
+      color: var(--text-dark);
+    }
+
+    .action-bar-info strong {
+      color: var(--plum);
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--plum);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: #38212C;
+    }
+
+    .btn-secondary {
+      background-color: #EFECE6;
+      color: var(--plum);
+      border: 1px solid #CFC8BC;
+    }
+
+    .btn-secondary:hover {
+      background-color: #E4DFD5;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .btn-danger {
+      background-color: #FBEAEA;
+      color: var(--burgundy);
+      border: 1px solid #E2B8B8;
+    }
+
+    .btn-danger:hover {
+      background-color: #F5D5D5;
+    }
+
+    .form-sheet {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #FFFFFF;
+      padding: 36px 42px;
+      border: 1px solid #D8D3C8;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    .letterhead {
+      background-color: var(--plum);
+      color: #FFFFFF;
+      padding: 20px 26px;
+      border-bottom: 4px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .letterhead-brand h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #FFFFFF;
+    }
+
+    .letterhead-brand p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .letterhead-title {
+      text-align: right;
+    }
+
+    .letterhead-title h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .notice-box {
+      background-color: #FAF6F0;
+      border: 1px solid var(--gold);
+      border-left: 4px solid var(--burgundy);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .notice-box strong {
+      color: var(--burgundy);
+    }
+
+    .first-time-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #F4F1EC;
+      border-radius: 4px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .doc-link {
+      color: var(--burgundy);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .doc-link:hover {
+      color: var(--plum);
+    }
+
+    .section-header {
+      background-color: var(--plum);
+      color: #FFFFFF;
+      padding: 7px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin: 22px 0 12px;
+      border-left: 4px solid var(--gold);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 20px;
+      margin-bottom: 16px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .req-star {
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="date"] {
+      width: 100%;
+      height: 36px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--text-dark);
+      background-color: var(--input-bg);
+      border: 1px solid #B8B2A6;
+      border-bottom: 1.5px solid var(--border-line);
+      border-radius: 3px;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 2px solid var(--gold);
+      background-color: #FFFFFF;
+    }
+
+    input.signature-input {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 16px;
+    }
+
+    .description-block {
+      margin-top: 14px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text-dark);
+      background-color: var(--input-bg);
+      border: 1.5px solid var(--border-line);
+      border-radius: 3px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 10px 0;
+      padding: 8px 10px;
+      background-color: #FAF9F7;
+      border: 1px solid #E2DDD4;
+      border-radius: 4px;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      margin-top: 2px;
+      accent-color: var(--plum);
+      cursor: pointer;
+    }
+
+    .checkbox-row label {
+      margin: 0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .sig-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 18px;
+      margin-top: 14px;
+      align-items: end;
+    }
+
+    .step2-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 2fr 1fr;
+      gap: 12px 14px;
+      margin-top: 10px;
+    }
+
+    .instructions-list {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+
+    .instructions-list li {
+      margin-bottom: 6px;
+    }
+
+    .submission-footer {
+      margin-top: 26px;
+      padding: 16px 20px;
+      border: 2px solid var(--plum);
+      background-color: #FAF8F5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13.5px;
+    }
+
+    .submission-footer strong {
+      color: var(--plum);
+    }
+
+    .meta-bar {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #D5CFC4;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Smart-Expanding Supporting Documents / Image Attachment Slots */
+    .attachments-section {
+      margin-top: 26px;
+    }
+
+    .attachment-intro {
+      font-size: 13.5px;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .attachment-slot {
+      border: 1.5px solid #CFC8BC;
+      background-color: #FAF9F7;
+      border-radius: 5px;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .attachment-slot:hover {
+      border-color: var(--plum);
+      background-color: #F5F2EC;
+    }
+
+    .attachment-slot.has-file {
+      border-color: var(--plum);
+      background-color: #FFFFFF;
+    }
+
+    .attachment-slot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      min-height: 50px;
+    }
+
+    .attachment-slot-label {
+      font-weight: 600;
+      color: var(--plum);
+      font-size: 13.5px;
+    }
+
+    .attachment-slot-filename {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-left: 8px;
+    }
+
+    .attachment-slot.has-file .attachment-slot-filename {
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    .attachment-slot-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slot-error-msg {
+      display: none;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: var(--burgundy);
+      background: #FAF6F0;
+      border-top: 1px solid #E2DDD4;
+    }
+
+    .attachment-preview-area {
+      display: none;
+      padding: 12px 14px 16px;
+      border-top: 1px solid #E2DDD4;
+      text-align: center;
+    }
+
+    .attachment-slot.has-file .attachment-preview-area {
+      display: block;
+    }
+
+    .attachment-preview-area img {
+      max-width: 100%;
+      max-height: 8.5in;
+      object-fit: contain;
+      border: 1px solid #D8D3C8;
+      display: block;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 680px) {
+      .form-sheet {
+        padding: 20px 18px;
+      }
+      .form-grid,
+      .sig-row,
+      .step2-grid {
+        grid-template-columns: 1fr;
+      }
+      .letterhead-title {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.45in 0.5in;
+      }
+
+      body {
+        background: #FFFFFF;
+        padding: 0;
+        font-size: 11pt;
+        line-height: 1.35;
+      }
+
+      .action-bar,
+      .no-print {
+        display: none !important;
+      }
+
+      .form-sheet {
+        max-width: 100%;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+      }
+
+      .letterhead {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 14px 18px;
+        margin-bottom: 12px;
+      }
+
+      .section-header {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 5px 10px;
+        margin: 14px 0 8px;
+        page-break-after: avoid;
+      }
+
+      input[type="text"],
+      input[type="tel"],
+      input[type="email"],
+      input[type="date"] {
+        background: transparent !important;
+        border: none;
+        border-bottom: 1.5px solid #222222;
+        border-radius: 0;
+        height: 30px;
+        padding: 2px 4px;
+      }
+
+      input::placeholder {
+        color: transparent !important;
+      }
+
+      input[type="date"]:not(.has-value)::-webkit-datetime-edit {
+        color: transparent;
+      }
+
+      input[type="date"]::-webkit-calendar-picker-indicator {
+        display: none;
+      }
+
+      /* Push Description block down so Description: * prints cleanly on Page 2 */
+      .description-block {
+        page-break-before: always;
+        break-before: page;
+        padding-top: 6px;
+      }
+
+      textarea {
+        background: transparent !important;
+        border: 1.5px solid #222222;
+        min-height: 165px;
+      }
+
+      .checkbox-row {
+        background: transparent;
+        border: none;
+        padding: 4px 0;
+      }
+
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        border: 1.5px solid #222222;
+      }
+
+      .sig-row,
+      .submission-footer,
+      .checkbox-row {
+        page-break-inside: avoid;
+      }
+
+      /* Hide entire attachments section if no attachments were added */
+      .attachments-section:not(.has-any-attachments) {
+        display: none !important;
+      }
+
+      /* Hide individual empty slots when printing */
+      .attachment-slot:not(.has-file) {
+        display: none !important;
+      }
+
+      /* Place each populated attachment cleanly on its own page, capped at 1 page */
+      .attachment-slot.has-file {
+        page-break-before: always;
+        break-before: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        border: none;
+        margin: 0;
+      }
+
+      .attachment-slot-bar {
+        padding: 0 0 8px 0;
+        min-height: auto;
+        border-bottom: 1.5px solid var(--plum);
+        margin-bottom: 10px;
+      }
+
+      .attachment-slot-actions,
+      .slot-error-msg {
+        display: none !important;
+      }
+
+      .attachment-preview-area {
+        display: block !important;
+        padding: 0;
+        border-top: none;
+      }
+
+      .attachment-preview-area img {
+        max-height: 8.8in;
+        max-width: 100%;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="action-bar no-print">
+    <div class="action-bar-info">
+      <strong>How to Submit:</strong> Fill out the form below (or print a blank copy to fill in by hand). Click <strong>Save as PDF / Print</strong>, then email the completed application and supporting diagrams/photos to <strong>s.sax@cpm975.com</strong>.
+    </div>
+    <div class="action-buttons">
+      <button type="button" class="btn btn-secondary" id="copyEmailBtn" onclick="copyBoardEmail()">Copy Email Address</button>
+      <button type="button" class="btn btn-primary" onclick="handlePrintOrSave()">Save as PDF / Print Form</button>
+    </div>
+  </div>
+
+  <main class="form-sheet">
+    <form id="arcForm" novalidate>
+
+      <header class="letterhead">
+        <div class="letterhead-brand">
+          <h1>Regency at Northampton</h1>
+          <p>Community Association</p>
+        </div>
+        <div class="letterhead-title">
+          <h2>Architectural Request Application</h2>
+        </div>
+      </header>
+
+      <div class="notice-box">
+        <strong>YOUR APPLICATION BECOMES A PERMANENT RECORD.</strong> A complete submission, including supporting documentation such as pictures, diagrams, etc. is required. Missing or incomplete material will be returned for completion. Each resubmission must be accompanied with a <strong>$25 check</strong>, payable to <em>Regency at Northampton Community Association</em>. Please contact <strong>Sari Sax</strong> at <strong>(215) 343-1550</strong> or <strong>s.sax@cpm975.com</strong> with any questions.
+      </div>
+
+      <div class="first-time-bar">
+        <span>First time using this form: <a href="https://www.regencyatnorthampton.org/editor_upload/File/Email%20and%20other%20Linked%20Files/ARC-Read-Me-First.pdf" target="_blank" rel="noopener noreferrer" class="doc-link">Read this first</a></span>
+        <span class="no-print" style="font-size: 12px; font-weight: 400; color: var(--text-muted);"><span class="req-star">*</span> Indicates required field</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="field-group full-width">
+          <label for="ownerName">Unit Owner Name(s): <span class="req-star">*</span></label>
+          <input type="text" id="ownerName" name="ownerName" required />
+        </div>
+
+        <div class="field-group full-width">
+          <label for="ownerAddress">Address: <span class="req-star">*</span></label>
+          <input type="text" id="ownerAddress" name="ownerAddress" required />
+        </div>
+
+        <div class="field-group">
+          <label for="ownerPhone">Telephone: <span class="req-star">*</span></label>
+          <input type="tel" id="ownerPhone" name="ownerPhone" maxlength="12" placeholder="215-555-0100" required />
+        </div>
+
+        <div class="field-group">
+          <label for="ownerEmail">Email: <span class="req-star">*</span></label>
+          <input type="email" id="ownerEmail" name="ownerEmail" placeholder="name@example.com" required />
+        </div>
+      </div>
+
+      <p>
+        I/We have read and are in compliance with the <em>"Regency at Northampton Rules and Regulations and Architectural Guidelines"</em>. I/We hereby apply for written approval to make the following modification(s) or addition(s):
+      </p>
+
+      <div class="section-header">STEP 1: DESCRIPTION OF MODIFICATION OR ADDITION</div>
+
+      <p>
+        This is the description: The description must include complete information necessary to thoroughly understand anticipated modifications or additions, such as the height, width, size, shape, color, etc. Please submit photographs, diagrams, sketches, brochures etc. with the location of the improvement(s) indicated on it. <strong>Your application will be returned without this information and a $25 re-submission fee will be assessed.</strong> Analysis and approval of your application will be delayed unless the Architectural Review Committee can understand your application.
+      </p>
+      <ul class="instructions-list">
+        <li>Drawing must show the corresponding features of the proposed plan such as the building location, entry and/or garage doors, existing walkways, patios, or driveways.</li>
+        <li>Landscape drawings must show an outline of the bed(s) to be installed or modified, the approximate location and names of shrubs/trees to be installed, and a numbered list of said shrubs and trees. These numbers should be marked on the drawing and each shrub or tree should be labeled and identified. The list can either be on the drawing or on a separate page; colors/paint should be shown.</li>
+        <li>All information should be clearly printed or typed.</li>
+      </ul>
+
+      <div class="field-group description-block">
+        <label for="projectDescription">Description: <span class="req-star">*</span></label>
+        <textarea id="projectDescription" name="projectDescription" required></textarea>
+      </div>
+
+      <div class="sig-row">
+        <div class="field-group">
+          <label for="step1Sig">Unit Owner(s) Signature: <span class="req-star">*</span></label>
+          <input type="text" id="step1Sig" name="step1Sig" class="signature-input" placeholder="Type full name or sign after printing" required />
+        </div>
+        <div class="field-group">
+          <label for="step1Date">Date: <span class="req-star">*</span></label>
+          <input type="date" id="step1Date" name="step1Date" required />
+        </div>
+      </div>
+
+      <div class="section-header">STEP 2: NOTIFICATION TO ALL SURROUNDING UNIT OWNERS IS NEEDED (Signature NOT needed)</div>
+
+      <div class="step2-grid">
+        <div class="field-group">
+          <label for="neighborAddr1">Address 1: <span class="req-star">*</span></label>
+          <input type="text" id="neighborAddr1" name="neighborAddr1" required />
+        </div>
+        <div class="field-group">
+          <label for="neighborDate1">Date: <span class="req-star">*</span></label>
+          <input type="date" id="neighborDate1" name="neighborDate1" required />
+        </div>
+        <div class="field-group">
+          <label for="neighborAddr2">Address 2: <span class="req-star">*</span></label>
+          <input type="text" id="neighborAddr2" name="neighborAddr2" required />
+        </div>
+        <div class="field-group">
+          <label for="neighborDate2">Date: <span class="req-star">*</span></label>
+          <input type="date" id="neighborDate2" name="neighborDate2" required />
+        </div>
+      </div>
+
+      <div class="section-header">STEP 3: MOVEMENT OF MATERIALS OR EQUIPMENT</div>
+
+      <p>
+        This section should be completed if your project requires movement of materials or equipment over the Association's common elements, and/or an adjacent Unit Owner's lot.
+      </p>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="step3NotApplicable" name="step3NotApplicable" />
+        <label for="step3NotApplicable">If this section does not apply to your project, please check here.</label>
+      </div>
+
+      <p>
+        If your project requires movement of materials or equipment over the Association's common elements, you must indicate on the copy of your lot any area(s) or common elements that will be affected. A note permitting such movement must be obtained from the President of the Executive Board.
+      </p>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="step3NoCommon" name="step3NoCommon" />
+        <label for="step3NoCommon">If you will not be moving materials or equipment over the common elements, please check here.</label>
+      </div>
+
+      <p style="margin-bottom: 4px;">I/We hereby acknowledge that the applicant must:</p>
+      <ul class="instructions-list">
+        <li>Obtain permission from neighbors to cross over lot(s) with material and/or equipment.</li>
+        <li>The applicant bears full responsibility for repair of any damage caused by the movement of materials and/or equipment.</li>
+        <li>In no instance shall the Association be held liable for any damage.</li>
+      </ul>
+
+      <div class="sig-row">
+        <div class="field-group full-width">
+          <label for="step3Sig">Unit Owner Signature(s) if STEP 3 required:</label>
+          <input type="text" id="step3Sig" name="step3Sig" class="signature-input" placeholder="Type full name or sign after printing" />
+        </div>
+      </div>
+
+      <div class="section-header">STEP 4: UNIT OWNER(S) ACKNOWLEDGEMENT</div>
+
+      <p style="margin-bottom: 6px;">I/we understand that:</p>
+      <ul class="instructions-list">
+        <li>Material herein contained shall represent alterations that comply with all applicable zoning and building codes. Further, nothing herein contained shall be construed as a waiver or modification of such ordinances. I/We are responsible for identifying and relocating irrigation components when necessary.</li>
+        <li>No work can commence until written approval has been received by me/us. If alterations are started or completed prior to receiving written approval of this application, I/we understand that we may be required to return the property to its former condition at our own expense and that I/we may be required to pay all legal expenses incurred.</li>
+        <li>All approved alterations must be completed within six (6) months of final approval. All approvals shall be considered void upon the expiration of six (6) months from issuance. A full resubmission must be made for any voided approval.</li>
+        <li>Approval is contingent upon all work being completed in a diligent and workmanlike manner. Members of the Executive Board and their agent(s) reserve the right to make routine inspections.</li>
+        <li>I/we take full responsibility for any damages to the Association's common elements or any other privately or publicly owned property as a result of my/our actions, or the actions of our contractors or agents. In particular and without limitation, I/we acknowledge that I/we will be responsible for any curb, sidewalk, driveway apron, landscaping, irrigation system parts and/or drainage damage that may be caused by the installation of the requested improvement.</li>
+        <li>This request is subject to restrictions by the Association's Governing Documents, Rules and Regulations, and Architectural Guidelines, including but not limited to: Regency Rules and Regulations and Architectural Guidelines <strong>2.23 Dumpsters, Construction Vehicles and Equipment</strong> (<a href="https://www.regencyatnorthampton.org/editor_upload/File/Email%20and%20other%20Linked%20Files/Appendix-A.pdf" target="_blank" rel="noopener noreferrer" class="doc-link">See Appendix A</a>) and a review process as established by the Executive Board. Any variation from the original application must be resubmitted for approval at our sole expense.</li>
+      </ul>
+
+      <p style="font-style: italic; background: #FAF6F0; padding: 8px 12px; border-left: 3px solid var(--gold);">
+        <strong>Note:</strong> It is in the best interest for homeowners to use fully licensed and insured contractors and to obtain a copy of the valid insurance declaration for your records.
+      </p>
+
+      <div class="sig-row">
+        <div class="field-group">
+          <label for="step4Sig1">Unit Owner(s) Signature: <span class="req-star">*</span></label>
+          <input type="text" id="step4Sig1" name="step4Sig1" class="signature-input" placeholder="Type full name or sign after printing" required />
+        </div>
+        <div class="field-group">
+          <label for="step4Date1">Date: <span class="req-star">*</span></label>
+          <input type="date" id="step4Date1" name="step4Date1" required />
+        </div>
+      </div>
+
+      <div class="sig-row">
+        <div class="field-group">
+          <label for="step4Sig2">Unit Owner(s) Signature (Co-Owner, if applicable):</label>
+          <input type="text" id="step4Sig2" name="step4Sig2" class="signature-input" placeholder="Type full name or sign after printing" />
+        </div>
+        <div class="field-group">
+          <label for="step4Date2">Date:</label>
+          <input type="date" id="step4Date2" name="step4Date2" />
+        </div>
+      </div>
+
+      <div class="submission-footer">
+        <div>
+          <strong>PLEASE EMAIL or MAIL COMPLETED FORMS TO:</strong><br />
+          Regency at Northampton Community Association<br />
+          Attn: Sari Sax<br />
+          975 Easton Road, Suite 102<br />
+          Warrington, PA 18976
+        </div>
+        <div>
+          <strong>E-Mail:</strong> <a href="mailto:s.sax@cpm975.com" class="doc-link">s.sax@cpm975.com</a><br />
+          <strong>Telephone:</strong> 215-343-1550<br />
+          <strong>Fax:</strong> 215-343-4409
+        </div>
+      </div>
+
+      <div class="meta-bar">
+        <span>Adopted: January 1, 2027</span>
+      </div>
+
+      <!-- Supporting Documents / Up to 3 Image Attachment Slots -->
+      <section class="attachments-section" id="attachmentsSection">
+        <div class="section-header no-print">OPTIONAL SUPPORTING IMAGES (UP TO 3 PHOTOS / DIAGRAMS)</div>
+        <p class="attachment-intro no-print">
+          You may attach up to 3 photos or scanned images (<strong>JPG, PNG</strong>) below—such as a lot diagram, product photo, or sketch—and each image will automatically expand up to one printed page when saved as a PDF. <em>If you have separate PDF files (such as a contractor quote or brochure), simply attach them directly to your email along with your saved application.</em>
+        </p>
+
+        <!-- Slot 1 -->
+        <div class="attachment-slot" id="slot-1">
+          <div class="attachment-slot-bar">
+            <div>
+              <span class="attachment-slot-label">Attachment 1</span>
+              <span class="attachment-slot-filename" id="filename-1">No image selected</span>
+            </div>
+            <div class="attachment-slot-actions no-print">
+              <input type="file" id="file-input-1" accept="image/*" style="display: none;" onchange="handleFileSelect(1, this)" />
+              <button type="button" class="btn btn-secondary btn-small" onclick="document.getElementById('file-input-1').click();">Select Image</button>
+              <button type="button" class="btn btn-danger btn-small" id="clear-btn-1" style="display: none;" onclick="clearSlot(1);">Remove</button>
+            </div>
+          </div>
+          <div class="slot-error-msg no-print" id="error-msg-1"></div>
+          <div class="attachment-preview-area" id="preview-area-1">
+            <img id="preview-img-1" alt="Attachment 1 Preview" style="display: none;" />
+          </div>
+        </div>
+
+        <!-- Slot 2 -->
+        <div class="attachment-slot" id="slot-2">
+          <div class="attachment-slot-bar">
+            <div>
+              <span class="attachment-slot-label">Attachment 2</span>
+              <span class="attachment-slot-filename" id="filename-2">No image selected</span>
+            </div>
+            <div class="attachment-slot-actions no-print">
+              <input type="file" id="file-input-2" accept="image/*" style="display: none;" onchange="handleFileSelect(2, this)" />
+              <button type="button" class="btn btn-secondary btn-small" onclick="document.getElementById('file-input-2').click();">Select Image</button>
+              <button type="button" class="btn btn-danger btn-small" id="clear-btn-2" style="display: none;" onclick="clearSlot(2);">Remove</button>
+            </div>
+          </div>
+          <div class="slot-error-msg no-print" id="error-msg-2"></div>
+          <div class="attachment-preview-area" id="preview-area-2">
+            <img id="preview-img-2" alt="Attachment 2 Preview" style="display: none;" />
+          </div>
+        </div>
+
+        <!-- Slot 3 -->
+        <div class="attachment-slot" id="slot-3">
+          <div class="attachment-slot-bar">
+            <div>
+              <span class="attachment-slot-label">Attachment 3</span>
+              <span class="attachment-slot-filename" id="filename-3">No image selected</span>
+            </div>
+            <div class="attachment-slot-actions no-print">
+              <input type="file" id="file-input-3" accept="image/*" style="display: none;" onchange="handleFileSelect(3, this)" />
+              <button type="button" class="btn btn-secondary btn-small" onclick="document.getElementById('file-input-3').click();">Select Image</button>
+              <button type="button" class="btn btn-danger btn-small" id="clear-btn-3" style="display: none;" onclick="clearSlot(3);">Remove</button>
+            </div>
+          </div>
+          <div class="slot-error-msg no-print" id="error-msg-3"></div>
+          <div class="attachment-preview-area" id="preview-area-3">
+            <img id="preview-img-3" alt="Attachment 3 Preview" style="display: none;" />
+          </div>
+        </div>
+      </section>
+
+    </form>
+  </main>
+
+  <script>
+    // Auto-format telephone number with dashes (XXX-XXX-XXXX) as the user types
+    const phoneInput = document.getElementById('ownerPhone');
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function (e) {
+        let digits = e.target.value.replace(/\D/g, '').substring(0, 10);
+        let formatted = '';
+        if (digits.length > 6) {
+          formatted = digits.slice(0, 3) + '-' + digits.slice(3, 6) + '-' + digits.slice(6);
+        } else if (digits.length > 3) {
+          formatted = digits.slice(0, 3) + '-' + digits.slice(3);
+        } else {
+          formatted = digits;
+        }
+        e.target.value = formatted;
+      });
+    }
+
+    // Track whether date fields have values so blank printed sheets don't show "mm/dd/yyyy"
+    document.querySelectorAll('input[type="date"]').forEach(function (dateInput) {
+      dateInput.addEventListener('change', function () {
+        if (this.value) {
+          this.classList.add('has-value');
+        } else {
+          this.classList.remove('has-value');
+        }
+      });
+    });
+
+    function copyBoardEmail() {
+      const email = "s.sax@cpm975.com";
+      const btn = document.getElementById("copyEmailBtn");
+      navigator.clipboard.writeText(email).then(function () {
+        const originalText = btn.textContent;
+        btn.textContent = "Copied: " + email;
+        setTimeout(function () {
+          btn.textContent = originalText;
+        }, 2500);
+      });
+    }
+
+    function handlePrintOrSave() {
+      const form = document.getElementById("arcForm");
+      const inputs = Array.from(form.querySelectorAll("input[type='text'], input[type='tel'], input[type='email'], input[type='date'], textarea"));
+      const hasAnyTypedData = inputs.some(function (el) {
+        return el.value.trim() !== "";
+      });
+
+      if (hasAnyTypedData && !form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      window.print();
+    }
+
+    // Attachment slot helpers
+    function updateAttachmentSectionState() {
+      const section = document.getElementById('attachmentsSection');
+      const anyFilled = document.querySelectorAll('.attachment-slot.has-file').length > 0;
+      if (anyFilled) {
+        section.classList.add('has-any-attachments');
+      } else {
+        section.classList.remove('has-any-attachments');
+      }
+    }
+
+    function showSlotError(slotNum, message) {
+      const errEl = document.getElementById('error-msg-' + slotNum);
+      errEl.textContent = message;
+      errEl.style.display = 'block';
+    }
+
+    function hideSlotError(slotNum) {
+      const errEl = document.getElementById('error-msg-' + slotNum);
+      errEl.textContent = '';
+      errEl.style.display = 'none';
+    }
+
+    function displayImageInSlot(slotNum, fileName, dataUrl) {
+      hideSlotError(slotNum);
+      const slot = document.getElementById('slot-' + slotNum);
+      const nameLabel = document.getElementById('filename-' + slotNum);
+      const img = document.getElementById('preview-img-' + slotNum);
+      const clearBtn = document.getElementById('clear-btn-' + slotNum);
+
+      nameLabel.textContent = '— ' + fileName;
+      img.src = dataUrl;
+      img.style.display = 'block';
+      slot.classList.add('has-file');
+      clearBtn.style.display = 'inline-block';
+      updateAttachmentSectionState();
+    }
+
+    function clearSlot(slotNum) {
+      hideSlotError(slotNum);
+      const slot = document.getElementById('slot-' + slotNum);
+      const nameLabel = document.getElementById('filename-' + slotNum);
+      const img = document.getElementById('preview-img-' + slotNum);
+      const fileInput = document.getElementById('file-input-' + slotNum);
+      const clearBtn = document.getElementById('clear-btn-' + slotNum);
+
+      nameLabel.textContent = 'No image selected';
+      img.src = '';
+      img.style.display = 'none';
+      fileInput.value = '';
+      slot.classList.remove('has-file');
+      clearBtn.style.display = 'none';
+      updateAttachmentSectionState();
+    }
+
+    function handleFileSelect(slotNum, input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+
+      if (!file.type.startsWith('image/')) {
+        input.value = '';
+        showSlotError(
+          slotNum,
+          'Only image files (JPG, PNG) can be embedded inside the form. Please attach "' + file.name + '" directly to your email alongside your saved application.'
+        );
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        displayImageInSlot(slotNum, file.name, e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>
