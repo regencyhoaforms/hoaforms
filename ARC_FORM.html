@@ -20,6 +20,11 @@
       box-sizing: border-box;
     }
 
+    html, body {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     body {
       margin: 0;
       padding: 24px 16px 48px;
@@ -69,6 +74,8 @@
       padding: 10px 16px;
       font-size: 14px;
       font-weight: 600;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       transition: background-color 0.15s ease, transform 0.05s ease;
     }
 
@@ -93,21 +100,6 @@
 
     .btn-secondary:hover {
       background-color: #E4DFD5;
-    }
-
-    .btn-small {
-      padding: 6px 12px;
-      font-size: 13px;
-    }
-
-    .btn-danger {
-      background-color: #FBEAEA;
-      color: var(--burgundy);
-      border: 1px solid #E5B8B8;
-    }
-
-    .btn-danger:hover {
-      background-color: #F5D5D5;
     }
 
     .form-sheet {
@@ -211,7 +203,7 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 14px 20px;
       margin-bottom: 16px;
     }
@@ -223,6 +215,7 @@
     .field-group {
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     label {
@@ -242,6 +235,8 @@
     input[type="email"],
     input[type="date"] {
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
       height: 36px;
       padding: 6px 10px;
       font-family: inherit;
@@ -251,6 +246,25 @@
       border: 1px solid #B8B2A6;
       border-bottom: 1.5px solid var(--border-line);
       border-radius: 3px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="date"] {
+      display: block;
+      line-height: 1.2;
+      padding: 4px 8px;
+      font-size: 14px;
+    }
+
+    input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
+    }
+
+    input.field-invalid,
+    textarea.field-invalid {
+      border: 2px solid var(--burgundy) !important;
+      background-color: #FFF8F8 !important;
     }
 
     input:focus,
@@ -307,7 +321,7 @@
 
     .sig-row {
       display: grid;
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
       gap: 18px;
       margin-top: 14px;
       align-items: end;
@@ -315,7 +329,7 @@
 
     .step2-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr 2fr 1fr;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
       gap: 12px 14px;
       margin-top: 10px;
     }
@@ -327,6 +341,121 @@
 
     .instructions-list li {
       margin-bottom: 6px;
+    }
+
+    /* Supporting Image Attachments */
+    .attachments-section {
+      margin-top: 24px;
+    }
+
+    .attachments-note {
+      font-size: 13px;
+      color: var(--text-dark);
+      background-color: #FAF9F7;
+      border: 1px solid #E2DDD4;
+      border-left: 4px solid var(--gold);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: 3px;
+    }
+
+    .attachment-slot {
+      border: 1px solid #CFC8BC;
+      border-radius: 4px;
+      background-color: #FAF9F7;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .attachment-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .attachment-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .attachment-label {
+      font-weight: 700;
+      color: var(--plum);
+      font-size: 13.5px;
+    }
+
+    .file-btn {
+      display: inline-block;
+      cursor: pointer;
+      background-color: #EFECE6;
+      color: var(--plum);
+      border: 1px solid #B8B2A6;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .file-btn:hover {
+      background-color: #E4DFD5;
+    }
+
+    .file-name {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .file-name.has-file {
+      color: var(--text-dark);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .remove-btn {
+      cursor: pointer;
+      background: #FFFFFF;
+      color: var(--burgundy);
+      border: 1px solid var(--burgundy);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .remove-btn:hover {
+      background: #FAF2F3;
+    }
+
+    .attachment-warning {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #FFF6F6;
+      border: 1px solid var(--burgundy);
+      color: var(--burgundy);
+      font-size: 12.5px;
+      border-radius: 3px;
+      display: none;
+    }
+
+    .attachment-preview-wrap {
+      margin-top: 12px;
+      text-align: center;
+      display: none;
+    }
+
+    .attachment-preview-wrap img {
+      max-width: 100%;
+      max-height: 8.8in;
+      object-fit: contain;
+      border: 1px solid #CFC8BC;
+      background: #FFFFFF;
+      padding: 4px;
     }
 
     .submission-footer {
@@ -355,90 +484,7 @@
       color: var(--text-muted);
     }
 
-    .attachments-wrapper {
-      margin-top: 26px;
-      padding-top: 18px;
-      border-top: 2px solid var(--plum);
-    }
-
-    .attachments-intro {
-      font-size: 13.5px;
-      color: var(--text-dark);
-      margin-bottom: 12px;
-    }
-
-    .attachment-slot {
-      border: 1.5px dashed #B8B2A6;
-      background-color: #FAF9F7;
-      border-radius: 5px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .attachment-slot.has-file {
-      border-style: solid;
-      border-color: var(--plum);
-      background-color: #FFFFFF;
-    }
-
-    .attachment-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .attachment-label {
-      font-weight: 700;
-      color: var(--plum);
-      font-size: 13.5px;
-    }
-
-    .attachment-filename {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-style: italic;
-      flex: 1 1 200px;
-    }
-
-    .attachment-slot.has-file .attachment-filename {
-      color: var(--text-dark);
-      font-style: normal;
-      font-weight: 600;
-    }
-
-    .attachment-controls {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .attachment-warning {
-      margin-top: 8px;
-      padding: 8px 10px;
-      background-color: #FFF8EB;
-      border-left: 3px solid var(--gold);
-      font-size: 12.5px;
-      color: var(--text-dark);
-      display: none;
-    }
-
-    .attachment-preview {
-      margin-top: 12px;
-      text-align: center;
-      display: none;
-    }
-
-    .attachment-preview img {
-      max-width: 100%;
-      max-height: 750px;
-      border: 1px solid #D8D3C8;
-      object-fit: contain;
-    }
-
-    @media (max-width: 680px) {
+    @media (max-width: 767px) {
       .form-sheet {
         padding: 20px 18px;
       }
@@ -455,14 +501,18 @@
     @media print {
       @page {
         size: letter portrait;
-        margin: 0.4in 0.45in;
+        margin: 0.45in 0.5in;
       }
 
-      body {
-        background: #FFFFFF;
-        padding: 0;
-        font-size: 10.5pt;
-        line-height: 1.32;
+      html, body {
+        width: 100%;
+        -webkit-text-size-adjust: 100% !important;
+        text-size-adjust: 100% !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.35 !important;
       }
 
       .action-bar,
@@ -471,10 +521,11 @@
       }
 
       .form-sheet {
-        max-width: 100%;
-        padding: 0;
-        border: none;
-        box-shadow: none;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
       }
 
       .letterhead {
@@ -484,27 +535,50 @@
         margin-bottom: 10px;
       }
 
+      .letterhead-brand h1 {
+        font-size: 16pt !important;
+      }
+
+      .letterhead-brand p {
+        font-size: 8.5pt !important;
+      }
+
+      .letterhead-title h2 {
+        font-size: 13pt !important;
+      }
+
+      .notice-box,
+      .first-time-bar,
+      .submission-footer {
+        font-size: 9.5pt !important;
+      }
+
       .section-header {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-        padding: 4px 10px;
-        margin: 12px 0 6px;
+        font-size: 10.5pt !important;
+        padding: 5px 10px;
+        margin: 12px 0 8px;
         page-break-after: avoid;
       }
 
       .form-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px 16px;
-      }
-
-      .step2-grid {
-        grid-template-columns: 2fr 1fr 2fr 1fr;
-        gap: 8px 10px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 10px 16px !important;
       }
 
       .sig-row {
-        grid-template-columns: 2fr 1fr;
-        gap: 14px;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) !important;
+        gap: 14px !important;
+      }
+
+      .step2-grid {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr) !important;
+        gap: 10px 12px !important;
+      }
+
+      label {
+        font-size: 9.5pt !important;
       }
 
       input[type="text"],
@@ -512,12 +586,12 @@
       input[type="email"],
       input[type="date"] {
         background: transparent !important;
-        border: none;
-        border-bottom: 1.5px solid #222222;
-        border-radius: 0;
-        height: 28px;
-        padding: 2px 4px;
-        min-width: 0;
+        border: none !important;
+        border-bottom: 1.5px solid #222222 !important;
+        border-radius: 0 !important;
+        height: 28px !important;
+        padding: 2px 4px !important;
+        font-size: 10.5pt !important;
       }
 
       input::placeholder {
@@ -525,34 +599,36 @@
       }
 
       input[type="date"]:not(.has-value)::-webkit-datetime-edit {
-        color: transparent;
+        color: transparent !important;
       }
 
       input[type="date"]::-webkit-calendar-picker-indicator {
-        display: none;
+        display: none !important;
       }
 
-      .page2-break {
+      .description-page-break {
         page-break-before: always;
-        margin-top: 0;
+        break-before: page;
         padding-top: 4px;
       }
 
       textarea {
         background: transparent !important;
-        border: 1.5px solid #222222;
-        min-height: 165px;
+        border: 1.5px solid #222222 !important;
+        min-height: 165px !important;
+        font-size: 10.5pt !important;
       }
 
       .checkbox-row {
         background: transparent;
         border: none;
-        padding: 3px 0;
+        padding: 4px 0;
       }
 
       input[type="checkbox"] {
         width: 16px;
         height: 16px;
+        min-width: 16px;
         border: 1.5px solid #222222;
       }
 
@@ -562,14 +638,13 @@
         page-break-inside: avoid;
       }
 
-      .attachments-wrapper.no-attachments {
-        display: none !important;
+      .meta-bar {
+        font-size: 9pt !important;
       }
 
-      .attachments-wrapper {
-        border-top: none;
-        padding-top: 0;
-        margin-top: 0;
+      /* Hide empty attachment slots on print; show populated ones 1 per page */
+      .attachments-section.no-attachments {
+        display: none !important;
       }
 
       .attachment-slot:not(.has-image) {
@@ -578,33 +653,35 @@
 
       .attachment-slot.has-image {
         page-break-before: always;
-        page-break-inside: avoid;
+        break-before: page;
         border: none;
+        background: transparent;
         padding: 0;
         margin: 0;
       }
 
-      .attachment-controls,
+      .attachment-slot.has-image .file-btn,
+      .attachment-slot.has-image .remove-btn,
       .attachment-warning {
         display: none !important;
       }
 
-      .attachment-bar {
+      .attachment-slot.has-image .attachment-bar {
         border-bottom: 1.5px solid var(--plum);
-        padding-bottom: 4px;
+        padding-bottom: 6px;
         margin-bottom: 10px;
       }
 
-      .attachment-preview {
+      .attachment-slot.has-image .attachment-preview-wrap {
         display: block !important;
-        margin-top: 0;
+        margin-top: 6px;
       }
 
-      .attachment-preview img {
+      .attachment-slot.has-image .attachment-preview-wrap img {
         max-width: 100%;
-        max-height: 8.8in;
+        max-height: 9.2in;
         border: none;
-        object-fit: contain;
+        padding: 0;
       }
     }
   </style>
@@ -613,7 +690,7 @@
 
   <div class="action-bar no-print">
     <div class="action-bar-info">
-      <strong>How to Submit:</strong> Fill out the form below (or print a blank copy to fill in by hand). Click <strong>Save as PDF / Print</strong>, then email the completed application and supporting diagrams/photos to <strong>s.sax@cpm975.com</strong>.
+      <strong>How to Submit:</strong> Fill out the form below (or print a blank copy to fill in by hand). Click <strong>Save as PDF / Print Form</strong> (select <strong>Save as PDF</strong> as your destination), then email the completed application and any separate PDF documents to <strong>s.sax@cpm975.com</strong>.
     </div>
     <div class="action-buttons">
       <button type="button" class="btn btn-secondary" id="copyEmailBtn" onclick="copyBoardEmail()">Copy Email Address</button>
@@ -676,7 +753,7 @@
       <li>All information should be clearly printed or typed.</li>
     </ul>
 
-    <div class="field-group page2-break">
+    <div class="field-group description-page-break">
       <label for="projectDesc">Description: <span class="req-star">*</span></label>
       <textarea id="projectDesc" name="projectDesc" placeholder="This is the description:" required></textarea>
     </div>
@@ -777,6 +854,65 @@
       </div>
     </div>
 
+    <!-- Supporting Images Section (Up to 3 JPG/PNG Images) -->
+    <div id="attachmentsSection" class="attachments-section no-attachments">
+      <div class="section-header">SUPPORTING DOCUMENTS / IMAGES (OPTIONAL — UP TO 3 IMAGES)</div>
+      <div class="attachments-note no-print">
+        You may attach up to <strong>3 photos or scanned images (JPG, PNG)</strong> below (such as site sketches, lot surveys, or product photos). Each attached image will automatically print onto its own page when you save as PDF. <em>If you have separate PDF files (such as a contractor quote or brochure), please attach them directly to your email alongside your saved application.</em>
+      </div>
+
+      <!-- Attachment 1 -->
+      <div class="attachment-slot" id="slot1">
+        <div class="attachment-bar">
+          <div class="attachment-left">
+            <span class="attachment-label">Attachment 1:</span>
+            <label for="fileInput1" class="file-btn">Select Image</label>
+            <input type="file" id="fileInput1" accept="image/*" style="display:none;" onchange="handleImageSelect(1, this)" />
+            <span id="fileName1" class="file-name">No image selected</span>
+          </div>
+          <button type="button" id="removeBtn1" class="remove-btn" onclick="clearImageSlot(1)">Remove</button>
+        </div>
+        <div id="warning1" class="attachment-warning"></div>
+        <div id="previewWrap1" class="attachment-preview-wrap">
+          <img id="previewImg1" alt="Supporting Attachment 1" />
+        </div>
+      </div>
+
+      <!-- Attachment 2 -->
+      <div class="attachment-slot" id="slot2">
+        <div class="attachment-bar">
+          <div class="attachment-left">
+            <span class="attachment-label">Attachment 2:</span>
+            <label for="fileInput2" class="file-btn">Select Image</label>
+            <input type="file" id="fileInput2" accept="image/*" style="display:none;" onchange="handleImageSelect(2, this)" />
+            <span id="fileName2" class="file-name">No image selected</span>
+          </div>
+          <button type="button" id="removeBtn2" class="remove-btn" onclick="clearImageSlot(2)">Remove</button>
+        </div>
+        <div id="warning2" class="attachment-warning"></div>
+        <div id="previewWrap2" class="attachment-preview-wrap">
+          <img id="previewImg2" alt="Supporting Attachment 2" />
+        </div>
+      </div>
+
+      <!-- Attachment 3 -->
+      <div class="attachment-slot" id="slot3">
+        <div class="attachment-bar">
+          <div class="attachment-left">
+            <span class="attachment-label">Attachment 3:</span>
+            <label for="fileInput3" class="file-btn">Select Image</label>
+            <input type="file" id="fileInput3" accept="image/*" style="display:none;" onchange="handleImageSelect(3, this)" />
+            <span id="fileName3" class="file-name">No image selected</span>
+          </div>
+          <button type="button" id="removeBtn3" class="remove-btn" onclick="clearImageSlot(3)">Remove</button>
+        </div>
+        <div id="warning3" class="attachment-warning"></div>
+        <div id="previewWrap3" class="attachment-preview-wrap">
+          <img id="previewImg3" alt="Supporting Attachment 3" />
+        </div>
+      </div>
+    </div>
+
     <div class="submission-footer">
       <div>
         <strong>PLEASE EMAIL or MAIL COMPLETED FORMS TO:</strong><br />
@@ -796,80 +932,27 @@
       <span>Adopted: January 1, 2027</span>
     </div>
 
-    <!-- Supporting Images Section (Up to 3 Images, Max 1 Page Each) -->
-    <div id="attachmentsWrapper" class="attachments-wrapper no-attachments">
-      <div class="section-header no-print" style="margin-top: 0;">SUPPORTING DIAGRAMS OR PHOTOS (OPTIONAL — UP TO 3 IMAGES)</div>
-      <p class="attachments-intro no-print">
-        You may attach up to <strong>3 photos or scanned images (JPG, PNG)</strong> below—each image will print cleanly on its own page inside your saved application PDF. If you have separate PDF files (such as contractor quotes or brochures), please attach them directly to your email along with your saved application.
-      </p>
-
-      <!-- Slot 1 -->
-      <div class="attachment-slot" id="slot-1">
-        <div class="attachment-bar">
-          <span class="attachment-label">Supporting Image 1:</span>
-          <span class="attachment-filename" id="filename-1">No image selected</span>
-          <div class="attachment-controls no-print">
-            <input type="file" id="file-1" accept="image/*" style="display: none;" onchange="handleFileSelect(1, this)" />
-            <button type="button" class="btn btn-secondary btn-small" onclick="document.getElementById('file-1').click()">Select Image</button>
-            <button type="button" class="btn btn-danger btn-small" id="remove-1" style="display: none;" onclick="clearAttachment(1)">Remove</button>
-          </div>
-        </div>
-        <div class="attachment-warning no-print" id="warning-1"></div>
-        <div class="attachment-preview" id="preview-1">
-          <img id="img-1" alt="Supporting Image 1" />
-        </div>
-      </div>
-
-      <!-- Slot 2 -->
-      <div class="attachment-slot" id="slot-2">
-        <div class="attachment-bar">
-          <span class="attachment-label">Supporting Image 2:</span>
-          <span class="attachment-filename" id="filename-2">No image selected</span>
-          <div class="attachment-controls no-print">
-            <input type="file" id="file-2" accept="image/*" style="display: none;" onchange="handleFileSelect(2, this)" />
-            <button type="button" class="btn btn-secondary btn-small" onclick="document.getElementById('file-2').click()">Select Image</button>
-            <button type="button" class="btn btn-danger btn-small" id="remove-2" style="display: none;" onclick="clearAttachment(2)">Remove</button>
-          </div>
-        </div>
-        <div class="attachment-warning no-print" id="warning-2"></div>
-        <div class="attachment-preview" id="preview-2">
-          <img id="img-2" alt="Supporting Image 2" />
-        </div>
-      </div>
-
-      <!-- Slot 3 -->
-      <div class="attachment-slot" id="slot-3">
-        <div class="attachment-bar">
-          <span class="attachment-label">Supporting Image 3:</span>
-          <span class="attachment-filename" id="filename-3">No image selected</span>
-          <div class="attachment-controls no-print">
-            <input type="file" id="file-3" accept="image/*" style="display: none;" onchange="handleFileSelect(3, this)" />
-            <button type="button" class="btn btn-secondary btn-small" onclick="document.getElementById('file-3').click()">Select Image</button>
-            <button type="button" class="btn btn-danger btn-small" id="remove-3" style="display: none;" onclick="clearAttachment(3)">Remove</button>
-          </div>
-        </div>
-        <div class="attachment-warning no-print" id="warning-3"></div>
-        <div class="attachment-preview" id="preview-3">
-          <img id="img-3" alt="Supporting Image 3" />
-        </div>
-      </div>
-    </div>
-
   </form>
 
   <script>
-    // Track date input values for clean blank printing
-    document.querySelectorAll('input[type="date"]').forEach(function (dateInput) {
-      dateInput.addEventListener('change', function () {
-        if (this.value) {
-          this.classList.add('has-value');
-        } else {
-          this.classList.remove('has-value');
+    // Track date input values for clean blank printouts and clear red highlight on edit
+    document.querySelectorAll('input, textarea').forEach(function (field) {
+      field.addEventListener('input', function () {
+        this.classList.remove('field-invalid');
+      });
+      field.addEventListener('change', function () {
+        this.classList.remove('field-invalid');
+        if (this.type === 'date') {
+          if (this.value) {
+            this.classList.add('has-value');
+          } else {
+            this.classList.remove('has-value');
+          }
         }
       });
     });
 
-    // Auto-format telephone number with dashes (XXX-XXX-XXXX) as typed
+    // Auto-format telephone number with dashes (XXX-XXX-XXXX) as user types
     const phoneInput = document.getElementById('ownerPhone');
     phoneInput.addEventListener('input', function (e) {
       let digits = e.target.value.replace(/\D/g, '').substring(0, 10);
@@ -884,97 +967,132 @@
       e.target.value = formatted;
     });
 
-    function updateAttachmentsWrapperState() {
-      const wrapper = document.getElementById('attachmentsWrapper');
-      const hasAnyImage = document.querySelectorAll('.attachment-slot.has-image').length > 0;
-      if (hasAnyImage) {
-        wrapper.classList.remove('no-attachments');
+    function updateAttachmentsSectionState() {
+      const section = document.getElementById('attachmentsSection');
+      const hasAny = document.querySelectorAll('.attachment-slot.has-image').length > 0;
+      if (hasAny) {
+        section.classList.remove('no-attachments');
       } else {
-        wrapper.classList.add('no-attachments');
+        section.classList.add('no-attachments');
       }
     }
 
-    function handleFileSelect(slotNum, inputEl) {
-      const file = inputEl.files && inputEl.files[0];
-      if (!file) return;
+    function handleImageSelect(slotNum, input) {
+      const file = input.files && input.files[0];
+      const slot = document.getElementById('slot' + slotNum);
+      const nameSpan = document.getElementById('fileName' + slotNum);
+      const removeBtn = document.getElementById('removeBtn' + slotNum);
+      const warningBox = document.getElementById('warning' + slotNum);
+      const previewWrap = document.getElementById('previewWrap' + slotNum);
+      const previewImg = document.getElementById('previewImg' + slotNum);
 
-      const slot = document.getElementById('slot-' + slotNum);
-      const filenameEl = document.getElementById('filename-' + slotNum);
-      const removeBtn = document.getElementById('remove-' + slotNum);
-      const warningEl = document.getElementById('warning-' + slotNum);
-      const previewEl = document.getElementById('preview-' + slotNum);
-      const imgEl = document.getElementById('img-' + slotNum);
+      warningBox.style.display = 'none';
+      warningBox.textContent = '';
 
-      if (!file.type.startsWith('image/')) {
-        inputEl.value = '';
-        slot.classList.remove('has-file', 'has-image');
-        filenameEl.textContent = 'No image selected';
-        removeBtn.style.display = 'none';
-        previewEl.style.display = 'none';
-        imgEl.removeAttribute('src');
-        warningEl.innerHTML = '<strong>Images Only (JPG, PNG):</strong> "' + file.name + '" cannot be embedded inside this form. Please select a JPG or PNG image here, or attach "' + file.name + '" directly to your email alongside your saved application.';
-        warningEl.style.display = 'block';
-        updateAttachmentsWrapperState();
+      if (!file) {
+        clearImageSlot(slotNum);
         return;
       }
 
-      warningEl.style.display = 'none';
-      slot.classList.add('has-file', 'has-image');
-      filenameEl.textContent = file.name;
-      removeBtn.style.display = 'inline-block';
+      if (!file.type || !file.type.startsWith('image/')) {
+        input.value = '';
+        slot.classList.remove('has-image');
+        nameSpan.textContent = 'No image selected';
+        nameSpan.classList.remove('has-file');
+        removeBtn.style.display = 'none';
+        previewWrap.style.display = 'none';
+        previewImg.removeAttribute('src');
+        warningBox.textContent = '"' + file.name + '" is not an image file. Only JPG or PNG images can be embedded inside this form—please attach PDF files directly to your email along with your saved application.';
+        warningBox.style.display = 'block';
+        updateAttachmentsSectionState();
+        return;
+      }
 
       const reader = new FileReader();
       reader.onload = function (e) {
-        imgEl.src = e.target.result;
-        previewEl.style.display = 'block';
-        updateAttachmentsWrapperState();
+        previewImg.src = e.target.result;
+        previewWrap.style.display = 'block';
+        slot.classList.add('has-image');
+        nameSpan.textContent = file.name;
+        nameSpan.classList.add('has-file');
+        removeBtn.style.display = 'inline-block';
+        updateAttachmentsSectionState();
       };
       reader.readAsDataURL(file);
     }
 
-    function clearAttachment(slotNum) {
-      const inputEl = document.getElementById('file-' + slotNum);
-      const slot = document.getElementById('slot-' + slotNum);
-      const filenameEl = document.getElementById('filename-' + slotNum);
-      const removeBtn = document.getElementById('remove-' + slotNum);
-      const warningEl = document.getElementById('warning-' + slotNum);
-      const previewEl = document.getElementById('preview-' + slotNum);
-      const imgEl = document.getElementById('img-' + slotNum);
+    function clearImageSlot(slotNum) {
+      const input = document.getElementById('fileInput' + slotNum);
+      const slot = document.getElementById('slot' + slotNum);
+      const nameSpan = document.getElementById('fileName' + slotNum);
+      const removeBtn = document.getElementById('removeBtn' + slotNum);
+      const warningBox = document.getElementById('warning' + slotNum);
+      const previewWrap = document.getElementById('previewWrap' + slotNum);
+      const previewImg = document.getElementById('previewImg' + slotNum);
 
-      inputEl.value = '';
-      slot.classList.remove('has-file', 'has-image');
-      filenameEl.textContent = 'No image selected';
+      input.value = '';
+      slot.classList.remove('has-image');
+      nameSpan.textContent = 'No image selected';
+      nameSpan.classList.remove('has-file');
       removeBtn.style.display = 'none';
-      warningEl.style.display = 'none';
-      previewEl.style.display = 'none';
-      imgEl.removeAttribute('src');
-      updateAttachmentsWrapperState();
+      warningBox.style.display = 'none';
+      warningBox.textContent = '';
+      previewWrap.style.display = 'none';
+      previewImg.removeAttribute('src');
+      updateAttachmentsSectionState();
     }
 
     function copyBoardEmail() {
       const email = "s.sax@cpm975.com";
       const btn = document.getElementById("copyEmailBtn");
-      navigator.clipboard.writeText(email).then(function () {
-        const originalText = btn.textContent;
-        btn.textContent = "Copied: " + email;
-        setTimeout(function () {
-          btn.textContent = originalText;
-        }, 2500);
-      });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          const originalText = btn.textContent;
+          btn.textContent = "Copied: " + email;
+          setTimeout(function () {
+            btn.textContent = originalText;
+          }, 2500);
+        });
+      }
     }
 
     function handlePrintOrSave() {
       const form = document.getElementById("arcForm");
-      const inputs = Array.from(form.querySelectorAll("input[type='text'], input[type='tel'], input[type='email'], input[type='date'], textarea"));
-      const hasAnyTypedData = inputs.some(function (el) {
+      const allInputs = Array.from(form.querySelectorAll("input[type='text'], input[type='tel'], input[type='email'], input[type='date'], textarea"));
+
+      allInputs.forEach(function (el) {
+        el.classList.remove("field-invalid");
+      });
+
+      const hasAnyTypedData = allInputs.some(function (el) {
         return el.value.trim() !== "";
       });
 
-      if (hasAnyTypedData && !form.checkValidity()) {
-        form.reportValidity();
-        return;
+      if (hasAnyTypedData) {
+        const firstInvalid = allInputs.find(function (el) {
+          if (el.hasAttribute("required") && !el.value.trim()) {
+            return true;
+          }
+          if (el.type === "email" && el.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())) {
+            return true;
+          }
+          return false;
+        });
+
+        if (firstInvalid) {
+          allInputs.forEach(function (el) {
+            if ((el.hasAttribute("required") && !el.value.trim()) ||
+                (el.type === "email" && el.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()))) {
+              el.classList.add("field-invalid");
+            }
+          });
+          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+          firstInvalid.focus();
+          return;
+        }
       }
 
+      // Direct synchronous call required by iPad Safari gesture security
       window.print();
     }
   </script>
