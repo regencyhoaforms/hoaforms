@@ -95,11 +95,6 @@
       background-color: #E4DFD5;
     }
 
-    .btn-small {
-      padding: 6px 12px;
-      font-size: 13px;
-    }
-
     .form-sheet {
       max-width: 850px;
       margin: 0 auto;
@@ -156,7 +151,7 @@
       border: 1px solid var(--gold);
       border-left: 4px solid var(--burgundy);
       padding: 12px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       font-size: 13px;
     }
 
@@ -201,14 +196,21 @@
 
     .form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 14px 20px;
       margin-bottom: 16px;
     }
 
-    .form-grid-3 {
+    .grid-3 {
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px 16px;
       margin-bottom: 16px;
     }
@@ -220,6 +222,7 @@
     .field-group {
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     label {
@@ -239,6 +242,8 @@
     input[type="email"],
     input[type="date"] {
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
       height: 36px;
       padding: 6px 10px;
       font-family: inherit;
@@ -248,6 +253,19 @@
       border: 1px solid #B8B2A6;
       border-bottom: 1.5px solid var(--border-line);
       border-radius: 3px;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input[type="date"] {
+      display: block;
+      line-height: 1.2;
+      padding: 4px 8px;
+      font-size: 14px;
+    }
+
+    input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
     }
 
     input:focus,
@@ -264,7 +282,7 @@
 
     textarea {
       width: 100%;
-      min-height: 120px;
+      min-height: 130px;
       padding: 10px 12px;
       font-family: inherit;
       font-size: 15px;
@@ -276,50 +294,50 @@
       resize: vertical;
     }
 
-    .conduit-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0 16px;
-    }
-
-    .conduit-table td {
-      padding: 10px 12px;
-      border: 1px solid #DCD6CA;
+    .checkbox-inline-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      padding: 8px 12px;
       background-color: #FAF9F7;
-      font-size: 14px;
+      border: 1px solid #E2DDD4;
+      border-radius: 4px;
+      margin: 8px 0 12px;
     }
 
-    .conduit-table td.row-label {
+    .checkbox-inline-title {
       font-weight: 700;
-      width: 24%;
-      color: var(--plum);
+      color: var(--text-dark);
+      min-width: 90px;
     }
 
-    .radio-inline {
-      display: inline-flex;
+    .checkbox-option {
+      display: flex;
       align-items: center;
       gap: 8px;
-      cursor: pointer;
-      font-weight: 500;
-      margin: 0;
     }
 
-    input[type="radio"] {
+    input[type="checkbox"] {
       width: 19px;
       height: 19px;
+      min-width: 19px;
       accent-color: var(--plum);
       cursor: pointer;
-      margin: 0;
     }
 
-    .sketch-callout {
-      background-color: #FAF6F0;
-      border: 1px solid var(--gold);
-      border-left: 4px solid var(--plum);
-      padding: 12px 16px;
-      margin: 12px 0;
-      font-weight: 600;
-      font-size: 13.5px;
+    .checkbox-option label {
+      margin: 0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .sig-row {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-top: 14px;
+      align-items: end;
     }
 
     .instructions-list {
@@ -331,12 +349,143 @@
       margin-bottom: 6px;
     }
 
-    .sig-row {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 18px;
-      margin-top: 14px;
-      align-items: end;
+    .sub-heading {
+      font-weight: 700;
+      color: var(--plum);
+      margin: 14px 0 6px;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .sketch-callout {
+      background-color: #FAF9F7;
+      border: 1px solid #CFC8BC;
+      border-left: 4px solid var(--gold);
+      padding: 12px 14px;
+      margin: 10px 0 14px;
+      font-size: 13.5px;
+    }
+
+    .note-inline {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 6px 0 12px;
+    }
+
+    /* Supporting Image Attachments */
+    .attachments-section {
+      margin-top: 24px;
+    }
+
+    .attachments-note {
+      font-size: 13px;
+      color: var(--text-dark);
+      background-color: #FAF9F7;
+      border: 1px solid #E2DDD4;
+      border-left: 4px solid var(--gold);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border-radius: 3px;
+    }
+
+    .attachment-slot {
+      border: 1px solid #CFC8BC;
+      border-radius: 4px;
+      background-color: #FAF9F7;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .attachment-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .attachment-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .attachment-label {
+      font-weight: 700;
+      color: var(--plum);
+      font-size: 13.5px;
+    }
+
+    .file-btn {
+      display: inline-block;
+      cursor: pointer;
+      background-color: #EFECE6;
+      color: var(--plum);
+      border: 1px solid #B8B2A6;
+      border-radius: 4px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .file-btn:hover {
+      background-color: #E4DFD5;
+    }
+
+    .file-name {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .file-name.has-file {
+      color: var(--text-dark);
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .remove-btn {
+      cursor: pointer;
+      background: #FFFFFF;
+      color: var(--burgundy);
+      border: 1px solid var(--burgundy);
+      border-radius: 4px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .remove-btn:hover {
+      background: #FAF2F3;
+    }
+
+    .attachment-warning {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #FFF6F6;
+      border: 1px solid var(--burgundy);
+      color: var(--burgundy);
+      font-size: 12.5px;
+      border-radius: 3px;
+      display: none;
+    }
+
+    .attachment-preview-wrap {
+      margin-top: 12px;
+      text-align: center;
+      display: none;
+    }
+
+    .attachment-preview-wrap img {
+      max-width: 100%;
+      max-height: 8.8in;
+      object-fit: contain;
+      border: 1px solid #CFC8BC;
+      background: #FFFFFF;
+      padding: 4px;
     }
 
     .submission-footer {
@@ -365,87 +514,13 @@
       color: var(--text-muted);
     }
 
-    /* Attachment Slots */
-    .attachments-section {
-      margin-top: 26px;
-      padding-top: 18px;
-      border-top: 2px solid var(--plum);
-    }
-
-    .attachment-slot {
-      border: 1.5px dashed #B8B2A6;
-      border-radius: 5px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      background-color: #FAF9F7;
-    }
-
-    .attachment-slot.has-file {
-      border-style: solid;
-      border-color: var(--plum);
-      background-color: #FFFFFF;
-    }
-
-    .attachment-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .attachment-left {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .slot-badge {
-      font-weight: 700;
-      color: var(--plum);
-      font-size: 13.5px;
-    }
-
-    .file-name-label {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .attachment-preview {
-      margin-top: 12px;
-      text-align: center;
-      display: none;
-    }
-
-    .attachment-preview img {
-      max-width: 100%;
-      max-height: 8.6in;
-      object-fit: contain;
-      border: 1px solid #DCD6CA;
-    }
-
-    .attachment-warning {
-      display: none;
-      margin-top: 8px;
-      padding: 8px 12px;
-      background-color: #FDF2F2;
-      border: 1px solid #E5B4B4;
-      color: #7A1C1C;
-      font-size: 13px;
-      border-radius: 4px;
-    }
-
-    .print-attachment-header {
-      display: none;
-    }
-
-    @media (max-width: 680px) {
+    @media (max-width: 767px) {
       .form-sheet {
         padding: 20px 18px;
       }
       .form-grid,
-      .form-grid-3,
+      .grid-3,
+      .grid-4,
       .sig-row {
         grid-template-columns: 1fr;
       }
@@ -456,17 +531,15 @@
 
     @media print {
       @page {
-        size: 8.5in 11in;
+        size: letter portrait;
         margin: 0.45in 0.5in;
       }
 
-      html, body {
-        width: 8.5in;
+      body {
         background: #FFFFFF;
-        margin: 0;
         padding: 0;
-        font-size: 10.5pt;
-        line-height: 1.35;
+        font-size: 13px;
+        line-height: 1.4;
       }
 
       .action-bar,
@@ -475,7 +548,6 @@
       }
 
       .form-sheet {
-        width: 100%;
         max-width: 100%;
         padding: 0;
         border: none;
@@ -485,28 +557,27 @@
       .letterhead {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-        padding: 12px 16px;
-        margin-bottom: 10px;
+        padding: 14px 18px;
+        margin-bottom: 12px;
       }
 
       .section-header {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
         padding: 5px 10px;
-        margin: 12px 0 8px;
+        margin: 14px 0 8px;
         page-break-after: avoid;
-        break-after: avoid;
       }
 
       input[type="text"],
       input[type="tel"],
       input[type="email"],
       input[type="date"] {
-        background: transparent !important;
+        background: transparent;
         border: none;
         border-bottom: 1.5px solid #222222;
         border-radius: 0;
-        height: 28px;
+        height: 30px;
         padding: 2px 4px;
       }
 
@@ -515,79 +586,78 @@
       }
 
       input[type="date"]:not(.has-value)::-webkit-datetime-edit {
-        color: transparent;
+        color: transparent !important;
       }
 
       input[type="date"]::-webkit-calendar-picker-indicator {
-        display: none;
+        display: none !important;
       }
 
       textarea {
-        background: transparent !important;
+        background: transparent;
         border: 1.5px solid #222222;
         min-height: 110px;
       }
 
-      .conduit-table td {
-        background: transparent !important;
-        border: 1px solid #444444;
-        padding: 7px 10px;
+      .checkbox-inline-group {
+        background: transparent;
+        border: none;
+        padding: 4px 0;
+      }
+
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        min-width: 16px;
+        border: 1.5px solid #222222;
       }
 
       .sig-row,
       .submission-footer,
-      .sketch-callout {
+      .checkbox-inline-group {
         page-break-inside: avoid;
-        break-inside: avoid;
       }
 
-      .attachments-section {
-        border-top: none;
-        padding-top: 0;
-        margin-top: 0;
-      }
-
-      .attachments-intro {
+      /* Hide empty attachment slots on print; show populated ones 1 per page */
+      .attachments-section.no-attachments {
         display: none !important;
       }
 
-      .attachment-slot:not(.has-file) {
+      .attachment-slot:not(.has-image) {
         display: none !important;
       }
 
-      .attachment-slot.has-file {
-        border: none;
-        padding: 0;
-        margin: 0;
+      .attachment-slot.has-image {
         page-break-before: always;
         break-before: page;
-        page-break-inside: avoid;
-        break-inside: avoid;
+        border: none;
+        background: transparent;
+        padding: 0;
+        margin: 0;
       }
 
-      .attachment-controls {
+      .attachment-slot.has-image .file-btn,
+      .attachment-slot.has-image .remove-btn,
+      .attachment-warning {
         display: none !important;
       }
 
-      .print-attachment-header {
-        display: block;
-        font-weight: 700;
-        color: var(--plum);
-        border-bottom: 2px solid var(--plum);
-        padding-bottom: 4px;
+      .attachment-slot.has-image .attachment-bar {
+        border-bottom: 1.5px solid var(--plum);
+        padding-bottom: 6px;
         margin-bottom: 10px;
-        font-size: 11pt;
       }
 
-      .attachment-preview {
+      .attachment-slot.has-image .attachment-preview-wrap {
         display: block !important;
-        margin-top: 0;
+        margin-top: 6px;
       }
 
-      .attachment-preview img {
-        max-height: 9.2in;
+      .attachment-slot.has-image .attachment-preview-wrap img {
         max-width: 100%;
+        max-height: 9.2in;
         border: none;
+        padding: 0;
       }
     }
   </style>
@@ -596,15 +666,15 @@
 
   <div class="action-bar no-print">
     <div class="action-bar-info">
-      <strong>How to Submit:</strong> Fill out the form below (or print a blank copy to fill in by hand). Click <strong>Save as PDF / Print Form</strong>, then email the completed application and supporting diagrams/permits to <strong>s.sax@cpm975.com</strong>.
+      <strong>How to Submit:</strong> Fill out the form below (or print a blank copy to fill in by hand). Click <strong>Save as PDF / Print Form</strong> (select <strong>Save as PDF</strong> as your destination), then email the completed application and supporting diagrams/permits to <strong>s.sax@cpm975.com</strong>.
     </div>
     <div class="action-buttons">
       <button type="button" class="btn btn-secondary" id="copyEmailBtn" onclick="copyBoardEmail()">Copy Email Address</button>
-      <button type="button" class="btn btn-primary" onclick="handlePrintOrSave()">Save as PDF / Print Form</button>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Save as PDF / Print Form</button>
     </div>
   </div>
 
-  <form id="generatorForm" class="form-sheet" novalidate>
+  <form id="genForm" class="form-sheet" novalidate>
 
     <header class="letterhead">
       <div class="letterhead-brand">
@@ -617,12 +687,15 @@
     </header>
 
     <div class="notice-box">
-      <strong>NOTE:</strong> The review and approval by the Architectural Review Committee (the “ARC”) are conditioned on compliance with all Northampton Township Codes and the Association Rules and Regulations governing this proposed modification of your property.<br />
+      <strong>NOTE:</strong> The review and approval by the Architectural Review Committee (the &ldquo;ARC&rdquo;) are conditioned on compliance with all Northampton Township Codes and the Association Rules and Regulations governing this proposed modification of your property.
+    </div>
+
+    <div class="notice-box">
       <strong>NOTE:</strong> No work may commence until all necessary approvals have been received in writing.
     </div>
 
     <div class="first-time-bar">
-      <span>First time using this form: <a href="https://www.regencyatnorthampton.org/editor_upload/File/Email%20and%20other%20Linked%20Files/Generator-Read-Me-First.pdf" target="_blank" rel="noopener noreferrer" class="doc-link">Read this first</a></span>
+      <span>First time using this form: <a href="https://www.regencyatnorthampton.org/editor_upload/File/Email%20and%20other%20Linked%20Files/ARC-Read-Me-First.pdf" target="_blank" rel="noopener noreferrer" class="doc-link">Read this first</a></span>
       <span style="font-size: 12.5px; color: var(--text-muted); font-weight: normal;"><span class="req-star">*</span> Indicates required field</span>
     </div>
 
@@ -650,11 +723,11 @@
 
     <div class="section-header">DESCRIPTION OF GENERATOR &amp; INSTALLATION</div>
 
-    <p style="margin-top: 0;">Please provide a written description of the proposed permanent generator installation in sufficient detail to demonstrate compliance with codes, policies and regulations.</p>
+    <p>Please provide a written description of the proposed permanent generator installation in sufficient detail to demonstrate compliance with codes, policies and regulations.</p>
 
-    <div class="field-group" style="margin-bottom: 16px;">
-      <label for="writtenDescription">Written Description: <span class="req-star">*</span></label>
-      <textarea id="writtenDescription" name="writtenDescription" required></textarea>
+    <div class="field-group">
+      <label for="writtenDesc">Written Description: <span class="req-star">*</span></label>
+      <textarea id="writtenDesc" name="writtenDesc" required></textarea>
     </div>
 
     <div class="section-header">DESCRIPTION OF GENERATOR</div>
@@ -670,7 +743,7 @@
       </div>
     </div>
 
-    <div class="form-grid-3">
+    <div class="grid-3">
       <div class="field-group">
         <label for="genKw">Kilowatts (KW): <span class="req-star">*</span></label>
         <input type="text" id="genKw" name="genKw" required />
@@ -685,7 +758,7 @@
       </div>
     </div>
 
-    <div class="form-grid-3">
+    <div class="grid-3">
       <div class="field-group">
         <label for="genLength">Generator Length: <span class="req-star">*</span></label>
         <input type="text" id="genLength" name="genLength" required />
@@ -700,18 +773,15 @@
       </div>
     </div>
 
-    <p style="font-size: 13px; color: var(--text-muted); margin-top: 0;"><em>NOTE: Attach any other information (brochures, spec sheets) which may help the ARC understand your request.</em></p>
+    <p class="note-inline"><em>*NOTE: Attach any other information (brochures, spec sheets) which may help the ARC understand your request.</em></p>
 
     <div class="section-header">DESCRIPTION OF MOUNTING PAD</div>
 
-    <div class="form-grid">
-      <div class="field-group full-width">
+    <div class="grid-4">
+      <div class="field-group">
         <label for="padMaterial">Material: <span class="req-star">*</span></label>
         <input type="text" id="padMaterial" name="padMaterial" required />
       </div>
-    </div>
-
-    <div class="form-grid-3">
       <div class="field-group">
         <label for="padLength">Pad Length: <span class="req-star">*</span></label>
         <input type="text" id="padLength" name="padLength" required />
@@ -728,60 +798,55 @@
 
     <div class="section-header">LOCATION OF ELECTRICAL CONDUIT AND GAS PIPING</div>
 
-    <p style="margin-top: 0;">All gas and electric lines must be located within the dwelling or surface mounted on the exterior foundation wall, immediately below the siding or stucco. The lines must be secured every thirty-six (36) inches.</p>
+    <p>All gas and electric lines must be located within the dwelling or surface mounted on the exterior foundation wall, immediately below the siding or stucco. The lines must be secured every thirty-six (36) inches.</p>
 
-    <table class="conduit-table">
-      <tr>
-        <td class="row-label">Gas: <span class="req-star">*</span></td>
-        <td>
-          <label class="radio-inline">
-            <input type="radio" name="gasRouting" value="Inside" required /> Inside
-          </label>
-        </td>
-        <td>
-          <label class="radio-inline">
-            <input type="radio" name="gasRouting" value="Surface Mounted" required /> Surface Mounted
-          </label>
-        </td>
-      </tr>
-      <tr>
-        <td class="row-label">Electrical: <span class="req-star">*</span></td>
-        <td>
-          <label class="radio-inline">
-            <input type="radio" name="electricalRouting" value="Inside" required /> Inside
-          </label>
-        </td>
-        <td>
-          <label class="radio-inline">
-            <input type="radio" name="electricalRouting" value="Surface Mounted" required /> Surface Mounted
-          </label>
-        </td>
-      </tr>
-    </table>
+    <div class="checkbox-inline-group">
+      <span class="checkbox-inline-title">Gas: <span class="req-star">*</span></span>
+      <div class="checkbox-option">
+        <input type="checkbox" id="gasInside" name="gasInside" />
+        <label for="gasInside">Inside</label>
+      </div>
+      <div class="checkbox-option">
+        <input type="checkbox" id="gasSurface" name="gasSurface" />
+        <label for="gasSurface">Surface Mounted</label>
+      </div>
+    </div>
+
+    <div class="checkbox-inline-group">
+      <span class="checkbox-inline-title">Electrical: <span class="req-star">*</span></span>
+      <div class="checkbox-option">
+        <input type="checkbox" id="elecInside" name="elecInside" />
+        <label for="elecInside">Inside</label>
+      </div>
+      <div class="checkbox-option">
+        <input type="checkbox" id="elecSurface" name="elecSurface" />
+        <label for="elecSurface">Surface Mounted</label>
+      </div>
+    </div>
 
     <div class="section-header">LOCATION OF GENERATOR</div>
 
     <ul class="instructions-list">
-      <li>The location must comply with Northampton Township code and the manufacturer’s installation instructions.</li>
+      <li>The location must comply with Northampton Township code and the manufacturer's installation instructions.</li>
       <li>The generator exhaust must be directed toward the rear of the property.</li>
       <li>The generator must not alter the flow of surface water by interfering with a swale.</li>
-      <li>The generator must be located within the Unit Owner’s property lines.</li>
+      <li>The generator must be located within the Unit Owner's property lines.</li>
     </ul>
 
     <div class="section-header">SKETCH</div>
 
-    <p style="margin-top: 0;">You must provide a detailed sketch of the proposed generator installation, including location and dimensions of the generator, distances from the dwelling and the setback from all property lines (rear and sides), the location of the transfer switch and the location of all gas and electric lines. Please also include location of any landscape screening.</p>
+    <p>You must provide a detailed sketch of the proposed generator installation, including location and dimensions of the generator, distances from the dwelling and the setback from all property lines (rear and sides), the location of the transfer switch and the location of all gas and electric lines. Please also include location of any landscape screening.</p>
 
     <div class="sketch-callout">
-      YOU MAY SUBMIT YOUR OWN SKETCH, LIKE <a href="https://www.regencyatnorthampton.org/editor_upload/File/Email%20and%20other%20Linked%20Files/Generator-Exhibit-A.pdf" target="_blank" rel="noopener noreferrer" class="doc-link">EXHIBIT “A”</a> ATTACHED, OR ONE THAT IS INCLUDED WITH THE NORTHAMPTON TOWNSHIP APPLICATION. PLEASE BE SURE THAT ALL REQUIRED INFORMATION AND DIMENSIONS ARE INCLUDED.<br />
-      <span style="display: inline-block; margin-top: 6px; color: var(--plum);">Scale: Drawings should be scaled to &frac14;&rdquo; = 1 foot</span>
+      <strong>YOU MAY SUBMIT YOUR OWN SKETCH, LIKE EXHIBIT &ldquo;A&rdquo; ATTACHED, OR ONE THAT IS INCLUDED WITH THE NORTHAMPTON TOWNSHIP APPLICATION. PLEASE BE SURE THAT ALL REQUIRED INFORMATION AND DIMENSIONS ARE INCLUDED.</strong><br />
+      <span style="display:inline-block; margin-top:6px;"><strong>Scale:</strong> Drawings should be scaled to &frac14;&rdquo; = 1 foot</span>
     </div>
 
-    <p>The Unit Owner(s) acknowledge(s) that they will be responsible for any damages to the Association’s Common Elements or any other privately or publicly owned property as a result of the Unit Owner’s actions, or the actions of the Unit Owner’s contractors or agents. In particular, and without limitation, the Unit Owner acknowledges that he will be responsible for any curb, sidewalk, driveway apron, landscaping, irrigation system parts and / or damage that may be caused by the installation of the generator.</p>
+    <p>The Unit Owner(s) acknowledge(s) that they will be responsible for any damages to the Association's Common Elements or any other privately or publicly owned property as a result of the Unit Owner's actions, or the actions of the Unit Owner's contractors or agents. In particular, and without limitation, the Unit Owner acknowledges that he will be responsible for any curb, sidewalk, driveway apron, landscaping, irrigation system parts and / or damage that may be caused by the installation of the generator.</p>
 
     <div class="section-header">PERMITS, TESTING CYCLES &amp; PROJECT DATES</div>
 
-    <p style="margin-bottom: 4px;"><strong>PERMITS</strong></p>
+    <div class="sub-heading">PERMITS</div>
     <ul class="instructions-list">
       <li>Northampton Township permits are required.</li>
       <li>After receipt of the Conditional Approval Letter from the ARC, the application must be submitted to Northampton Township for permits, enclosing a copy of the ARC Conditional Approval Letter. Once all permits are issued all information must be forwarded to the Property Manager.</li>
@@ -789,25 +854,23 @@
       <li><strong>Work may not commence until the Property Manager issues a Final Approval Letter to the Unit Owner.</strong></li>
     </ul>
 
-    <p style="margin-bottom: 4px;"><strong>TESTING CYCLES</strong></p>
+    <div class="sub-heading">TESTING CYCLES</div>
     <ul class="instructions-list">
       <li>The weekly testing cycle of the generator is only permitted for <strong>Monday through Friday between 10:00 am to 4:00 pm</strong>.</li>
     </ul>
 
-    <p style="margin-bottom: 4px;"><strong>PROJECT DATES</strong></p>
+    <div class="sub-heading">PROJECT DATES</div>
     <ul class="instructions-list">
       <li><strong>Project Completion:</strong> The project must be completed within six (6) months from the date of the ARC application.</li>
       <li><strong>NOTE:</strong> If the project completion is delayed past the six (6) month period, the Unit Owner must notify the Property Manager as soon as possible with the new completion date.</li>
       <li>Upon project completion, the Unit Owner must notify the Property Manager in writing that the project has been completed so the ARC can inspect for compliance.</li>
     </ul>
 
-    <div class="notice-box" style="margin-top: 14px;">
-      <strong>STRICTLY PROHIBITED</strong> is the operation, or permitting the operation of, any tools or equipment used in construction drilling, demolition, excavating, or extraction of stones, trees, or other materials between the hours of <strong>7:00 p.m. and 8:00 a.m. daily or any time on Sunday</strong>. This provision does not apply to domestic power tools.
-    </div>
+    <p><strong>STRICTLY PROHIBITED</strong> is the operation, or permitting the operation of, any tools or equipment used in construction drilling, demolition, excavating, or extraction of stones, trees, or other materials between the hours of <strong>7:00 p.m. and 8:00 a.m. daily or any time on Sunday</strong>. This provision does not apply to domestic power tools.</p>
 
     <div class="section-header">UNIT OWNER(S) ACKNOWLEDGEMENT &amp; SIGNATURES</div>
 
-    <p style="margin-top: 0;">We have read and understand the requirements and specifications pertaining to the permanent generator installation contained in this application and confirm the generator installation will conform to these requirements and specifications.</p>
+    <p>We have read and understand the requirements and specifications pertaining to the permanent generator installation contained in this application and confirm the generator installation will conform to these requirements and specifications.</p>
 
     <div class="sig-row">
       <div class="field-group">
@@ -850,65 +913,60 @@
       <span>ADOPTED: 3/21/2022 by the Executive Board</span>
     </div>
 
-    <!-- Supporting Images Section (Up to 3) -->
-    <div class="attachments-section">
-      <div class="attachments-intro no-print">
-        <div class="section-header" style="margin-top: 0;">SUPPORTING DIAGRAMS &amp; DOCUMENTS (OPTIONAL — UP TO 3 IMAGES)</div>
-        <p style="font-size: 13.5px; margin-bottom: 12px;">
-          You may attach up to <strong>3 photos or scanned images (JPG, PNG)</strong> below (such as your scaled generator sketch or specification sheet). Each attached image will print cleanly on its own page when you save as PDF. If you have separate PDF files (such as a Township permit or contractor quote), please attach them directly to your email alongside your saved application.
-        </p>
+    <!-- Supporting Images Section (Up to 3 JPG/PNG Images) -->
+    <div id="attachmentsSection" class="attachments-section no-attachments">
+      <div class="section-header">SUPPORTING DIAGRAMS &amp; DOCUMENTS (OPTIONAL — UP TO 3 IMAGES)</div>
+      <div class="attachments-note no-print">
+        You may attach up to <strong>3 photos or scanned images (JPG, PNG)</strong> below (such as your scaled generator sketch or specification sheet). Each attached image will print cleanly on its own page when you save as PDF. <em>If you have separate PDF files (such as a Township permit or contractor quote), please attach them directly to your email alongside your saved application.</em>
       </div>
 
-      <!-- Slot 1 -->
+      <!-- Attachment 1 -->
       <div class="attachment-slot" id="slot1">
-        <div class="print-attachment-header">Supporting Attachment 1 — Permanent Generator Application</div>
-        <div class="attachment-controls">
+        <div class="attachment-bar">
           <div class="attachment-left">
-            <span class="slot-badge">Attachment 1:</span>
-            <input type="file" id="fileInput1" accept="image/*" style="display: none;" onchange="handleFileSelect(1, this)" />
-            <button type="button" class="btn btn-secondary btn-small" onclick="document.getElementById('fileInput1').click()">Select Image</button>
-            <span class="file-name-label" id="fileName1">No image selected</span>
+            <span class="attachment-label">Attachment 1:</span>
+            <label for="fileInput1" class="file-btn">Select Image</label>
+            <input type="file" id="fileInput1" accept="image/*" style="display:none;" onchange="handleImageSelect(1, this)" />
+            <span id="fileName1" class="file-name">No image selected</span>
           </div>
-          <button type="button" class="btn btn-secondary btn-small" id="removeBtn1" style="display: none;" onclick="removeAttachment(1)">Remove</button>
+          <button type="button" id="removeBtn1" class="remove-btn" onclick="clearImageSlot(1)">Remove</button>
         </div>
-        <div class="attachment-warning" id="warning1"></div>
-        <div class="attachment-preview" id="preview1">
+        <div id="warning1" class="attachment-warning"></div>
+        <div id="previewWrap1" class="attachment-preview-wrap">
           <img id="previewImg1" alt="Supporting Attachment 1" />
         </div>
       </div>
 
-      <!-- Slot 2 -->
+      <!-- Attachment 2 -->
       <div class="attachment-slot" id="slot2">
-        <div class="print-attachment-header">Supporting Attachment 2 — Permanent Generator Application</div>
-        <div class="attachment-controls">
+        <div class="attachment-bar">
           <div class="attachment-left">
-            <span class="slot-badge">Attachment 2:</span>
-            <input type="file" id="fileInput2" accept="image/*" style="display: none;" onchange="handleFileSelect(2, this)" />
-            <button type="button" class="btn btn-secondary btn-small" onclick="document.getElementById('fileInput2').click()">Select Image</button>
-            <span class="file-name-label" id="fileName2">No image selected</span>
+            <span class="attachment-label">Attachment 2:</span>
+            <label for="fileInput2" class="file-btn">Select Image</label>
+            <input type="file" id="fileInput2" accept="image/*" style="display:none;" onchange="handleImageSelect(2, this)" />
+            <span id="fileName2" class="file-name">No image selected</span>
           </div>
-          <button type="button" class="btn btn-secondary btn-small" id="removeBtn2" style="display: none;" onclick="removeAttachment(2)">Remove</button>
+          <button type="button" id="removeBtn2" class="remove-btn" onclick="clearImageSlot(2)">Remove</button>
         </div>
-        <div class="attachment-warning" id="warning2"></div>
-        <div class="attachment-preview" id="preview2">
+        <div id="warning2" class="attachment-warning"></div>
+        <div id="previewWrap2" class="attachment-preview-wrap">
           <img id="previewImg2" alt="Supporting Attachment 2" />
         </div>
       </div>
 
-      <!-- Slot 3 -->
+      <!-- Attachment 3 -->
       <div class="attachment-slot" id="slot3">
-        <div class="print-attachment-header">Supporting Attachment 3 — Permanent Generator Application</div>
-        <div class="attachment-controls">
+        <div class="attachment-bar">
           <div class="attachment-left">
-            <span class="slot-badge">Attachment 3:</span>
-            <input type="file" id="fileInput3" accept="image/*" style="display: none;" onchange="handleFileSelect(3, this)" />
-            <button type="button" class="btn btn-secondary btn-small" onclick="document.getElementById('fileInput3').click()">Select Image</button>
-            <span class="file-name-label" id="fileName3">No image selected</span>
+            <span class="attachment-label">Attachment 3:</span>
+            <label for="fileInput3" class="file-btn">Select Image</label>
+            <input type="file" id="fileInput3" accept="image/*" style="display:none;" onchange="handleImageSelect(3, this)" />
+            <span id="fileName3" class="file-name">No image selected</span>
           </div>
-          <button type="button" class="btn btn-secondary btn-small" id="removeBtn3" style="display: none;" onclick="removeAttachment(3)">Remove</button>
+          <button type="button" id="removeBtn3" class="remove-btn" onclick="clearImageSlot(3)">Remove</button>
         </div>
-        <div class="attachment-warning" id="warning3"></div>
-        <div class="attachment-preview" id="preview3">
+        <div id="warning3" class="attachment-warning"></div>
+        <div id="previewWrap3" class="attachment-preview-wrap">
           <img id="previewImg3" alt="Supporting Attachment 3" />
         </div>
       </div>
@@ -917,7 +975,7 @@
   </form>
 
   <script>
-    // Track date values for clean blank printing
+    // Track date input values for clean blank printouts
     document.querySelectorAll('input[type="date"]').forEach(function (dateInput) {
       dateInput.addEventListener('change', function () {
         if (this.value) {
@@ -928,18 +986,95 @@
       });
     });
 
-    // Auto-format telephone number with dashes as user types
+    // Auto-format telephone number with dashes (XXX-XXX-XXXX) as user types
     const phoneInput = document.getElementById('ownerPhone');
-    phoneInput.addEventListener('input', function () {
-      const digits = this.value.replace(/\D/g, '').substring(0, 10);
+    phoneInput.addEventListener('input', function (e) {
+      let digits = e.target.value.replace(/\D/g, '').substring(0, 10);
+      let formatted = '';
       if (digits.length > 6) {
-        this.value = digits.slice(0, 3) + '-' + digits.slice(3, 6) + '-' + digits.slice(6);
+        formatted = digits.substring(0, 3) + '-' + digits.substring(3, 6) + '-' + digits.substring(6);
       } else if (digits.length > 3) {
-        this.value = digits.slice(0, 3) + '-' + digits.slice(3);
+        formatted = digits.substring(0, 3) + '-' + digits.substring(3);
       } else {
-        this.value = digits;
+        formatted = digits;
       }
+      e.target.value = formatted;
     });
+
+    function updateAttachmentsSectionState() {
+      const section = document.getElementById('attachmentsSection');
+      const hasAny = document.querySelectorAll('.attachment-slot.has-image').length > 0;
+      if (hasAny) {
+        section.classList.remove('no-attachments');
+      } else {
+        section.classList.add('no-attachments');
+      }
+    }
+
+    function handleImageSelect(slotNum, input) {
+      const file = input.files && input.files[0];
+      const slot = document.getElementById('slot' + slotNum);
+      const nameSpan = document.getElementById('fileName' + slotNum);
+      const removeBtn = document.getElementById('removeBtn' + slotNum);
+      const warningBox = document.getElementById('warning' + slotNum);
+      const previewWrap = document.getElementById('previewWrap' + slotNum);
+      const previewImg = document.getElementById('previewImg' + slotNum);
+
+      warningBox.style.display = 'none';
+      warningBox.textContent = '';
+
+      if (!file) {
+        clearImageSlot(slotNum);
+        return;
+      }
+
+      if (!file.type || !file.type.startsWith('image/')) {
+        input.value = '';
+        slot.classList.remove('has-image');
+        nameSpan.textContent = 'No image selected';
+        nameSpan.classList.remove('has-file');
+        removeBtn.style.display = 'none';
+        previewWrap.style.display = 'none';
+        previewImg.removeAttribute('src');
+        warningBox.textContent = '"' + file.name + '" is not an image file. Only JPG or PNG images can be embedded inside this form—please attach PDF files directly to your email along with your saved application.';
+        warningBox.style.display = 'block';
+        updateAttachmentsSectionState();
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        previewImg.src = e.target.result;
+        previewWrap.style.display = 'block';
+        slot.classList.add('has-image');
+        nameSpan.textContent = file.name;
+        nameSpan.classList.add('has-file');
+        removeBtn.style.display = 'inline-block';
+        updateAttachmentsSectionState();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearImageSlot(slotNum) {
+      const input = document.getElementById('fileInput' + slotNum);
+      const slot = document.getElementById('slot' + slotNum);
+      const nameSpan = document.getElementById('fileName' + slotNum);
+      const removeBtn = document.getElementById('removeBtn' + slotNum);
+      const warningBox = document.getElementById('warning' + slotNum);
+      const previewWrap = document.getElementById('previewWrap' + slotNum);
+      const previewImg = document.getElementById('previewImg' + slotNum);
+
+      input.value = '';
+      slot.classList.remove('has-image');
+      nameSpan.textContent = 'No image selected';
+      nameSpan.classList.remove('has-file');
+      removeBtn.style.display = 'none';
+      warningBox.style.display = 'none';
+      warningBox.textContent = '';
+      previewWrap.style.display = 'none';
+      previewImg.removeAttribute('src');
+      updateAttachmentsSectionState();
+    }
 
     function copyBoardEmail() {
       const email = "s.sax@cpm975.com";
@@ -951,80 +1086,6 @@
           btn.textContent = originalText;
         }, 2500);
       });
-    }
-
-    function handleFileSelect(slotNum, inputEl) {
-      const file = inputEl.files && inputEl.files[0];
-      const slot = document.getElementById('slot' + slotNum);
-      const nameLabel = document.getElementById('fileName' + slotNum);
-      const removeBtn = document.getElementById('removeBtn' + slotNum);
-      const preview = document.getElementById('preview' + slotNum);
-      const previewImg = document.getElementById('previewImg' + slotNum);
-      const warning = document.getElementById('warning' + slotNum);
-
-      warning.style.display = 'none';
-      warning.textContent = '';
-
-      if (!file) {
-        removeAttachment(slotNum);
-        return;
-      }
-
-      if (!file.type.startsWith('image/')) {
-        warning.textContent = 'Only JPG or PNG images can be embedded inside this form. Please attach "' + file.name + '" directly to your email alongside your saved application.';
-        warning.style.display = 'block';
-        inputEl.value = '';
-        nameLabel.textContent = 'No image selected';
-        removeBtn.style.display = 'none';
-        preview.style.display = 'none';
-        slot.classList.remove('has-file');
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        previewImg.src = e.target.result;
-        preview.style.display = 'block';
-        nameLabel.textContent = file.name;
-        removeBtn.style.display = 'inline-block';
-        slot.classList.add('has-file');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function removeAttachment(slotNum) {
-      const slot = document.getElementById('slot' + slotNum);
-      const inputEl = document.getElementById('fileInput' + slotNum);
-      const nameLabel = document.getElementById('fileName' + slotNum);
-      const removeBtn = document.getElementById('removeBtn' + slotNum);
-      const preview = document.getElementById('preview' + slotNum);
-      const previewImg = document.getElementById('previewImg' + slotNum);
-      const warning = document.getElementById('warning' + slotNum);
-
-      inputEl.value = '';
-      previewImg.src = '';
-      preview.style.display = 'none';
-      warning.style.display = 'none';
-      nameLabel.textContent = 'No image selected';
-      removeBtn.style.display = 'none';
-      slot.classList.remove('has-file');
-    }
-
-    function handlePrintOrSave() {
-      const form = document.getElementById("generatorForm");
-      const textInputs = Array.from(form.querySelectorAll("input[type='text'], input[type='tel'], input[type='email'], input[type='date'], textarea"));
-      const radioInputs = Array.from(form.querySelectorAll("input[type='radio']:checked"));
-
-      const hasAnyTypedData = textInputs.some(function (el) {
-        return el.value.trim() !== "";
-      }) || radioInputs.length > 0;
-
-      if (hasAnyTypedData && !form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-
-      window.print();
     }
   </script>
 
