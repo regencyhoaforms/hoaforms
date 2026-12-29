@@ -107,6 +107,20 @@
       font-size: 13px;
     }
 
+    .validation-banner {
+      display: none;
+      max-width: 850px;
+      margin: 0 auto 16px;
+      padding: 12px 16px;
+      background-color: #FFF4F4;
+      border: 1px solid #E0A8A8;
+      border-left: 5px solid #B00020;
+      border-radius: 4px;
+      color: #7A0016;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
     .form-sheet {
       max-width: 850px;
       margin: 0 auto;
@@ -477,6 +491,7 @@
       }
 
       .action-bar,
+      .validation-banner,
       .no-print {
         display: none !important;
       }
@@ -624,7 +639,8 @@
     @supports (-webkit-touch-callout: none) {
       @media print {
         html, body {
-          zoom: 0.82;
+          font-size: 8.8pt !important;
+          line-height: 1.28 !important;
           overflow: visible !important;
           height: auto !important;
         }
@@ -634,6 +650,30 @@
           display: block !important;
           overflow: visible !important;
           height: auto !important;
+        }
+
+        .letterhead-brand h1 {
+          font-size: 14pt !important;
+        }
+
+        .letterhead-title h2 {
+          font-size: 12pt !important;
+        }
+
+        .section-header,
+        label,
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="date"],
+        textarea {
+          font-size: 8.8pt !important;
+        }
+
+        .notice-box,
+        .first-time-bar,
+        .submission-footer {
+          font-size: 8.2pt !important;
         }
       }
     }
@@ -646,10 +686,12 @@
       <strong>How to Submit:</strong> Fill out the form below (or print a blank copy to fill in by hand). Click <strong>Save as PDF / Print Form</strong>, then email the completed application and any separate PDF documents to <strong>s.sax@cpm975.com</strong>.
     </div>
     <div class="action-buttons">
-      <button type="button" class="btn btn-secondary" id="copyEmailBtn" onclick="copyBoardEmail()">Copy Email Address</button>
-      <button type="button" class="btn btn-primary" onclick="handlePrintOrSave()">Save as PDF / Print Form</button>
+      <button type="button" class="btn btn-secondary" id="copyEmailBtn">Copy Email Address</button>
+      <button type="button" class="btn btn-primary" id="printFormBtn">Save as PDF / Print Form</button>
     </div>
   </div>
+
+  <div id="validationBanner" class="validation-banner no-print" role="alert"></div>
 
   <form id="arcForm" class="form-sheet" novalidate>
     <header class="letterhead">
@@ -1008,37 +1050,57 @@
     }
 
     function handlePrintOrSave() {
-      const form = document.getElementById("arcForm");
-      const allFields = Array.from(form.querySelectorAll("input[type='text'], input[type='tel'], input[type='email'], input[type='date'], textarea"));
-      const hasAnyTypedData = allFields.some(function (el) {
-        return el.value.trim() !== "";
-      });
-
-      form.querySelectorAll(".field-invalid").forEach(function (el) {
-        el.classList.remove("field-invalid");
-      });
-
-      if (hasAnyTypedData) {
-        const requiredFields = Array.from(form.querySelectorAll("[required]"));
-        let firstInvalid = null;
-        requiredFields.forEach(function (el) {
-          if (!el.checkValidity() || el.value.trim() === "") {
-            el.classList.add("field-invalid");
-            if (!firstInvalid) {
-              firstInvalid = el;
-            }
-          }
+      try {
+        const form = document.getElementById("arcForm");
+        const banner = document.getElementById("validationBanner");
+        const allFields = Array.from(form.querySelectorAll("input[type='text'], input[type='tel'], input[type='email'], input[type='date'], textarea"));
+        const hasAnyTypedData = allFields.some(function (el) {
+          return el.value.trim() !== "";
         });
 
-        if (firstInvalid) {
-          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
-          firstInvalid.focus();
-          return;
+        form.querySelectorAll(".field-invalid").forEach(function (el) {
+          el.classList.remove("field-invalid");
+        });
+        banner.style.display = "none";
+        banner.textContent = "";
+
+        if (hasAnyTypedData) {
+          const requiredFields = Array.from(form.querySelectorAll("[required]"));
+          let firstInvalid = null;
+          let invalidCount = 0;
+
+          requiredFields.forEach(function (el) {
+            const val = el.value.trim();
+            let valid = val !== "";
+            if (valid && el.type === "email") {
+              valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+            }
+            if (!valid) {
+              el.classList.add("field-invalid");
+              invalidCount++;
+              if (!firstInvalid) {
+                firstInvalid = el;
+              }
+            }
+          });
+
+          if (firstInvalid) {
+            banner.textContent = "Please complete the " + invalidCount + " highlighted required field(s) before printing or saving as PDF (or clear all fields to print a blank form).";
+            banner.style.display = "block";
+            firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+            firstInvalid.focus();
+            return;
+          }
         }
+      } catch (err) {
+        console.error(err);
       }
 
       window.print();
     }
+
+    document.getElementById("copyEmailBtn").addEventListener("click", copyBoardEmail);
+    document.getElementById("printFormBtn").addEventListener("click", handlePrintOrSave);
   </script>
 
 </body>
