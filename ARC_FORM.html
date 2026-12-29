@@ -643,15 +643,64 @@
       }
     }
 
-    /* Isolated iPadOS / iOS Safari print scaling fix (does not affect Windows/Mac desktop browsers) */
+    /* Isolated iPadOS / iOS Safari print sizing (no zoom shrink so full page width is preserved) */
     @media print {
       @supports (-webkit-touch-callout: none) {
         html, body {
-          width: 8.5in !important;
-          max-width: 8.5in !important;
+          width: 100% !important;
+          max-width: 100% !important;
           font-size: 9pt !important;
-          line-height: 1.3 !important;
-          zoom: 0.78;
+          line-height: 1.32 !important;
+        }
+
+        .letterhead {
+          padding: 10px 14px !important;
+          margin-bottom: 8px !important;
+        }
+
+        .letterhead-brand h1 {
+          font-size: 14pt !important;
+        }
+
+        .letterhead-brand p {
+          font-size: 7.5pt !important;
+        }
+
+        .letterhead-title h2 {
+          font-size: 11.5pt !important;
+        }
+
+        .notice-box,
+        .first-time-bar,
+        .submission-footer {
+          font-size: 8.5pt !important;
+        }
+
+        .section-header {
+          font-size: 9.5pt !important;
+          padding: 4px 8px !important;
+          margin: 10px 0 6px !important;
+        }
+
+        label {
+          font-size: 8.5pt !important;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="date"] {
+          height: 24px !important;
+          font-size: 9pt !important;
+        }
+
+        textarea {
+          min-height: 145px !important;
+          font-size: 9pt !important;
+        }
+
+        .meta-bar {
+          font-size: 8pt !important;
         }
       }
     }
