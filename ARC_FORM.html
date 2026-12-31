@@ -100,6 +100,11 @@
       background-color: #E4DFD5;
     }
 
+    .field-error {
+      border: 2px solid var(--burgundy) !important;
+      background-color: #FFF8F8 !important;
+    }
+
     .form-sheet {
       max-width: 850px;
       margin: 0 auto;
@@ -714,7 +719,7 @@
     </div>
     <div class="action-buttons">
       <button type="button" class="btn btn-secondary" id="copyEmailBtn" onclick="copyBoardEmail()">Copy Email Address</button>
-      <button type="button" class="btn btn-primary" onclick="window.print()">Save as PDF / Print Form</button>
+      <button type="button" class="btn btn-primary" onclick="validateAndPrint()">Save as PDF / Print Form</button>
     </div>
   </div>
 
@@ -834,7 +839,7 @@
     </ul>
 
     <div class="field-group">
-      <label for="step3Sig">Unit Owner Signature(s) if STEP 3 required:</label>
+      <label for="step3Sig">Unit Owner Signature(s) if STEP 3 required: <span id="step3ReqStar" class="req-star">*</span></label>
       <input type="text" id="step3Sig" name="step3Sig" class="signature-input" />
     </div>
 
@@ -980,6 +985,120 @@
       }
       e.target.value = formatted;
     });
+
+    // Update Step 3 required indicator based on whether at least one checkbox is NOT checked
+    const step3NotApplicable = document.getElementById('step3NotApplicable');
+    const step3NoCommon = document.getElementById('step3NoCommon');
+    const step3Sig = document.getElementById('step3Sig');
+    const step3ReqStar = document.getElementById('step3ReqStar');
+
+    function isStep3SigRequired() {
+      return !(step3NotApplicable.checked && step3NoCommon.checked);
+    }
+
+    function updateStep3RequirementUI() {
+      if (isStep3SigRequired()) {
+        step3ReqStar.style.display = 'inline';
+      } else {
+        step3ReqStar.style.display = 'none';
+        step3Sig.classList.remove('field-error');
+      }
+    }
+
+    step3NotApplicable.addEventListener('change', updateStep3RequirementUI);
+    step3NoCommon.addEventListener('change', updateStep3RequirementUI);
+    updateStep3RequirementUI();
+
+    // Clear individual field error highlight when user types/changes value
+    document.querySelectorAll('#arcForm input, #arcForm textarea').forEach(function (el) {
+      el.addEventListener('input', function () {
+        this.classList.remove('field-error');
+      });
+      el.addEventListener('change', function () {
+        this.classList.remove('field-error');
+      });
+    });
+
+    function validateAndPrint() {
+      const form = document.getElementById('arcForm');
+
+      // Clear previous error borders
+      form.querySelectorAll('.field-error').forEach(function (el) {
+        el.classList.remove('field-error');
+      });
+
+      // Check if the entire form is completely blank (allow printing blank form by hand)
+      const textFields = form.querySelectorAll('input[type="text"], input[type="tel"], input[type="email"], input[type="date"], textarea');
+      const checkboxes = form.querySelectorAll('input[type="checkbox"]');
+      const hasImages = document.querySelectorAll('.attachment-slot.has-image').length > 0;
+
+      let hasAnyInput = hasImages;
+      textFields.forEach(function (field) {
+        if (field.value.trim() !== '') {
+          hasAnyInput = true;
+        }
+      });
+      checkboxes.forEach(function (cb) {
+        if (cb.checked) {
+          hasAnyInput = true;
+        }
+      });
+
+      if (!hasAnyInput) {
+        window.print();
+        return;
+      }
+
+      // Form is partially or fully filled: enforce required fields directly on the fields
+      const requiredChecks = [
+        { id: 'ownerName' },
+        { id: 'ownerAddress' },
+        { id: 'ownerPhone', pattern: /^\d{3}-\d{3}-\d{4}$/ },
+        { id: 'ownerEmail', pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/ },
+        { id: 'projectDesc' },
+        { id: 'step1Sig' },
+        { id: 'step1Date' },
+        { id: 'neighborAddr1' },
+        { id: 'neighborDate1' },
+        { id: 'neighborAddr2' },
+        { id: 'neighborDate2' }
+      ];
+
+      if (isStep3SigRequired()) {
+        requiredChecks.push({ id: 'step3Sig' });
+      }
+
+      requiredChecks.push(
+        { id: 'step4Sig1' },
+        { id: 'step4Date1' }
+      );
+
+      let firstInvalidField = null;
+
+      requiredChecks.forEach(function (item) {
+        const el = document.getElementById(item.id);
+        const val = el.value.trim();
+        let isValid = val !== '';
+        if (isValid && item.pattern && !item.pattern.test(val)) {
+          isValid = false;
+        }
+
+        if (!isValid) {
+          el.classList.add('field-error');
+          if (!firstInvalidField) {
+            firstInvalidField = el;
+          }
+        }
+      });
+
+      if (firstInvalidField) {
+        firstInvalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInvalidField.focus();
+        return;
+      }
+
+      window.print();
+    }
 
     function updateAttachmentsSectionState() {
       const section = document.getElementById('attachmentsSection');
